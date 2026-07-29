@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase'
+import { pathFromUrl } from '@/dashboard/modules/projects/utils/helpers'
 import { optimizeImageFile } from '@/dashboard/modules/media/utils/helpers'
 
 const BUCKET = 'projects'
