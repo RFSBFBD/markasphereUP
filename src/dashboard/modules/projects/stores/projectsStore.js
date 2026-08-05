@@ -81,7 +81,10 @@ export const useProjectsStore = defineStore('projects', {
         : form.coverImage || null
       const created = await projectsService.create(buildRow(form, cover))
       if (form.galleryFiles?.length) {
-        await projectsService.uploadGallery(form.galleryFiles, created.id)
+        const result = await projectsService.uploadGallery(form.galleryFiles, created.id)
+        if (result.errors?.length) {
+          console.error('[GALLERY_UPLOAD_PARTIAL_FAILURE]', result.errors)
+        }
       }
       return created
     },
@@ -95,13 +98,20 @@ export const useProjectsStore = defineStore('projects', {
       await projectsService.update(id, buildRow(form, coverUrl))
 
       const items = form.galleryItems || []
-      const newIds = []
+      const newFiles = items.filter((i) => i.status === 'new' && i.file).map((i) => i.file)
+      let newIds = []
+
+      if (newFiles.length) {
+        const result = await projectsService.uploadGallery(newFiles, id)
+        newIds = result.inserted?.map((r) => r.id) || []
+        if (result.errors?.length) {
+          console.error('[GALLERY_UPLOAD_PARTIAL_FAILURE]', result.errors)
+        }
+      }
+
       for (const item of items) {
-        if (item.status === 'new' && item.file) {
-          const inserted = await projectsService.uploadGallery([item.file], id)
-          inserted.forEach((r) => newIds.push(r.id))
-        } else if (item.status === 'removed' && item.id) {
-          await projectsService.deleteGalleryItem(item.id, item.url)
+        if (item.status === 'removed' && item.id) {
+          await projectsService.deleteGalleryItem(item.id, item.url).catch(() => {})
         }
       }
       const finalIds = items

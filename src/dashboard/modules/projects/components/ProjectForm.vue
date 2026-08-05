@@ -73,6 +73,10 @@ function onCoverRemove() {
   coverImage.value = null
   coverPath.value = null
 }
+function onGallerySetCover(url) {
+  coverImage.value = url
+  coverFile.value = null
+}
 function validate() {
   Object.keys(errors).forEach((k) => delete errors[k])
   if (!form.title_ar.trim()) errors.title_ar = 'العنوان العربي مطلوب'
@@ -188,7 +192,7 @@ function onSubmit() {
         </div>
         <div class="pform__field">
           <label>معرض الصور</label>
-          <GalleryUploader v-model="galleryItems" />
+          <GalleryUploader v-model="galleryItems" :cover-image="coverImage" @set-cover="onGallerySetCover" />
         </div>
       </aside>
     </div>

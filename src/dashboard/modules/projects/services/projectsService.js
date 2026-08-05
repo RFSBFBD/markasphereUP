@@ -102,37 +102,77 @@ export const projectsService = {
   },
 
   async uploadCover(file) {
-    const optimized = await optimizeImageFile(file)
-    const uploadFile = optimized.file
-    const path = buildPath('cover', uploadFile)
-    const { error } = await supabase.storage
-      .from(BUCKET)
-      .upload(path, uploadFile, { upsert: true, cacheControl: '3600' })
-    if (error) throw new Error(error.message)
-    const url = publicUrl(path)
-    return { url, path, width: optimized.width, height: optimized.height }
+    try {
+      const optimized = await optimizeImageFile(file)
+      const uploadFile = optimized.file
+      const path = buildPath('cover', uploadFile)
+      const { error } = await supabase.storage
+        .from(BUCKET)
+        .upload(path, uploadFile, { upsert: true, cacheControl: '3600' })
+      if (error) {
+        console.error('[MEDIA_UPLOAD_ERROR]', {
+          message: error?.message,
+          statusCode: error?.statusCode,
+          name: error?.name,
+          fileName: file?.name,
+          fileType: file?.type,
+          fileSize: file?.size,
+        })
+        throw new Error(error.message)
+      }
+      const url = publicUrl(path)
+      return { url, path, width: optimized.width, height: optimized.height }
+    } catch (err) {
+      if (err?.message && !err.message.includes('MEDIA_UPLOAD_ERROR')) {
+        console.error('[MEDIA_UPLOAD_ERROR]', {
+          message: err?.message,
+          fileName: file?.name,
+          fileType: file?.type,
+          fileSize: file?.size,
+        })
+      }
+      throw err
+    }
   },
 
   async uploadGallery(files, projectId) {
     const inserted = []
-    for (const file of files) {
-      const optimized = await optimizeImageFile(file)
-      const uploadFile = optimized.file
-      const path = buildPath('gallery', uploadFile)
-      const { error } = await supabase.storage
-        .from(BUCKET)
-        .upload(path, uploadFile, { upsert: true, cacheControl: '3600' })
-      if (error) throw new Error(error.message)
-      const { data, error: insErr } = await supabase
-        .from('project_gallery')
-        .insert({ project_id: projectId, image: publicUrl(path), sort_order: 0 })
-        .select()
-        .single()
-      if (insErr) throw new Error(insErr.message)
-      inserted.push({ ...data, url: data.image })
+    const results = await Promise.allSettled(
+      files.map(async (file) => {
+        const optimized = await optimizeImageFile(file)
+        const uploadFile = optimized.file
+        const path = buildPath('gallery', uploadFile)
+        const { error } = await supabase.storage
+          .from(BUCKET)
+          .upload(path, uploadFile, { upsert: true, cacheControl: '3600' })
+        if (error) {
+          console.error('[MEDIA_UPLOAD_ERROR]', {
+            message: error?.message,
+            statusCode: error?.statusCode,
+            name: error?.name,
+            fileName: file?.name,
+            fileType: file?.type,
+            fileSize: file?.size,
+          })
+          throw new Error(error.message)
+        }
+        const url = publicUrl(path)
+        const { data, error: insErr } = await supabase
+          .from('project_gallery')
+          .insert({ project_id: projectId, image: url, sort_order: 0 })
+          .select()
+          .single()
+        if (insErr) throw new Error(insErr.message)
+        return { ...data, url: data.image }
+      })
+    )
+    for (const r of results) {
+      if (r.status === 'fulfilled') inserted.push(r.value)
     }
-    await this.reorderGallery(projectId, inserted.map((i) => i.id))
-    return inserted
+    if (inserted.length) {
+      await this.reorderGallery(projectId, inserted.map((i) => i.id))
+    }
+    return { inserted, errors: results.filter((r) => r.status === 'rejected').map((r) => r.reason?.message) }
   },
 
   async deleteGalleryItem(id, imageUrl) {

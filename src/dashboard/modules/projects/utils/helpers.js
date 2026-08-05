@@ -24,11 +24,11 @@ export function slugify(input) {
     .replace(/^-+|-+$/g, '')
 }
 
-export const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
-export const ACCEPTED_IMAGE_EXT = ['jpg', 'jpeg', 'png', 'webp']
-export const MAX_COVER_BYTES = 2 * 1024 * 1024
-export const MAX_GALLERY_BYTES = 2 * 1024 * 1024
-export const COVER_RATIO = '1600 × 900'
+export const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+export const ACCEPTED_IMAGE_EXT = ['jpg', 'jpeg', 'png', 'webp', 'gif']
+export const MAX_COVER_BYTES = 10 * 1024 * 1024
+export const MAX_GALLERY_BYTES = 10 * 1024 * 1024
+export const COVER_RATIO = '1920 × 1080'
 export const GALLERY_RATIO = '1200 × 900'
 
 export function humanSize(bytes) {

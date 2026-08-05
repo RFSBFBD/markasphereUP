@@ -19,6 +19,11 @@ const toast = useToast()
 const dragOver = ref(false)
 const error = ref('')
 const ratioHint = ref('')
+const fileInput = ref(null)
+
+function openPicker() {
+  fileInput.value?.click()
+}
 
 function onSelect(e) {
   const file = e.target.files?.[0]
@@ -32,12 +37,30 @@ function onDrop(e) {
   if (file) handle(file)
 }
 
+function onKeydown(e) {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault()
+    openPicker()
+  }
+}
+
 async function handle(file) {
   error.value = ''
   ratioHint.value = ''
+  if (!(file instanceof File) || file.size <= 0) {
+    error.value = 'ملف غير صالح'
+    toast.error(error.value)
+    return
+  }
   const err = validateImageFile(file, MAX_COVER_BYTES)
   if (err) {
     error.value = err
+    console.error('[MEDIA_UPLOAD_ERROR]', {
+      message: err,
+      fileName: file?.name,
+      fileType: file?.type,
+      fileSize: file?.size,
+    })
     toast.error(err)
     return
   }
@@ -60,15 +83,22 @@ function onRemove() {
     <div
       class="cover-up__drop"
       :class="{ 'is-over': dragOver }"
+      role="button"
+      tabindex="0"
+      @click="openPicker"
+      @keydown="onKeydown"
       @dragover.prevent="dragOver = true"
       @dragleave.prevent="dragOver = false"
       @drop.prevent="onDrop"
     >
       <div v-if="image" class="cover-up__preview">
         <img :src="image" alt="cover" />
-        <button type="button" class="cover-up__remove" @click.prevent="onRemove">إزالة</button>
+        <div class="cover-up__overlay">
+          <span class="cover-up__overlay-text">انقر لتغيير الصورة</span>
+        </div>
+        <button type="button" class="cover-up__remove" @click.stop="onRemove">إزالة</button>
       </div>
-      <label v-else class="cover-up__empty">
+      <div v-else class="cover-up__empty">
         <span class="cover-up__icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 16V4m0 0L8 8m4-4 4 4" />
@@ -76,9 +106,15 @@ function onRemove() {
           </svg>
         </span>
         <span class="cover-up__title">اسحب وأفلت صورة الغلاف</span>
-        <span class="cover-up__sub">أو انقر للاختيار</span>
-        <input type="file" accept="image/jpeg,image/png,image/webp" class="cover-up__input" @change="onSelect" />
-      </label>
+        <span class="cover-up__sub">أو انقر للاختيار — JPG / PNG / WEBP</span>
+      </div>
+      <input
+        ref="fileInput"
+        type="file"
+        :accept="ACCEPTED_IMAGE_TYPES.join(',')"
+        class="cover-up__input"
+        @change="onSelect"
+      />
     </div>
     <p class="cover-up__meta">
       المقاس الموصى به: {{ COVER_RATIO }}px · الصيغ: JPG / PNG / WEBP · الحد الأقصى: {{ humanSize(MAX_COVER_BYTES) }}
@@ -95,6 +131,15 @@ function onRemove() {
   background: var(--ds-surface-2);
   overflow: hidden;
   transition: border-color .15s ease, background .15s ease;
+  cursor: pointer;
+}
+.cover-up__drop:hover {
+  border-color: var(--ds-primary);
+  background: var(--ds-primary-soft);
+}
+.cover-up__drop:focus-visible {
+  outline: 2px solid var(--ds-primary);
+  outline-offset: 2px;
 }
 .cover-up__drop.is-over {
   border-color: var(--ds-primary);
@@ -107,7 +152,6 @@ function onRemove() {
   justify-content: center;
   gap: 4px;
   padding: 28px 16px;
-  cursor: pointer;
   color: var(--ds-text-muted);
 }
 .cover-up__icon {
@@ -130,6 +174,28 @@ function onRemove() {
   object-fit: cover;
   display: block;
 }
+.cover-up__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s ease;
+}
+.cover-up__drop:hover .cover-up__overlay {
+  background: rgba(0,0,0,.4);
+}
+.cover-up__overlay-text {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.cover-up__drop:hover .cover-up__overlay-text {
+  opacity: 1;
+}
 .cover-up__remove {
   position: absolute;
   inset-block-start: 10px;
@@ -142,6 +208,9 @@ function onRemove() {
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
+}
+.cover-up__remove:hover {
+  background: rgba(225,29,72,.9);
 }
 .cover-up__meta { margin: 10px 2px 0; font-size: 12px; color: var(--ds-text-muted); }
 .cover-up__hint { margin: 4px 2px 0; font-size: 12px; color: #d97706; }

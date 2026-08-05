@@ -90,6 +90,14 @@ async function uploadOne(item) {
     else {
       item.status = 'error'
       item.error = err?.message || 'فشل الرفع'
+      console.error('[MEDIA_UPLOAD_ERROR]', {
+        message: err?.message,
+        statusCode: err?.statusCode,
+        name: err?.name,
+        fileName: item.file?.name,
+        fileType: item.file?.type,
+        fileSize: item.file?.size,
+      })
     }
   }
 }
