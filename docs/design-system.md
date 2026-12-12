@@ -194,12 +194,13 @@ bands for the older pages that still call the helpers directly.
 
 ## 8. Visual compositions
 
-Seven abstract compositions live in `public/visuals/` and are generated from
+Nine abstract compositions live in `public/visuals/` and are generated from
 `src/styles/tokens/_colors.scss` by `scripts/generate-visuals.mjs`
 (`npm run visuals`): the hero orbit, four service marks (identity, profile,
-web, mobile), the work plate and the insights plate. 7.9 KB in total.
+web, mobile), the work plate, and three article marks (decision, check, fork).
+Every card in the services and insights grids carries its own composition.
 
 They are drawings, not photographs: no stock imagery, and nothing that could be
 mistaken for a real project. Each composition carries one idea and uses only
-the guide's palette plus hairlines. The two plates keep the artwork's own 16:3
-ratio so they are never cropped.
+the guide's palette plus hairlines. The work plate keeps the artwork's own 16:3
+ratio so it is never cropped.

@@ -3,23 +3,25 @@
     <div class="container">
       <SectionHeading class="reveal" :title="t('home.insights.title')" />
 
-      <div class="insights__plate reveal" aria-hidden="true">
-        <img
-          :src="plate"
-          alt=""
-          width="1600"
-          height="420"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-
       <ul class="insights__grid reveal--stagger">
         <li v-for="(item, i) in items" :key="i">
           <BaseCard class="insights__card" hoverable tag="article">
             <RouterLink class="insights__link" to="/blog">
-              <h3 class="ms-h3 insights__h">{{ item.title }}</h3>
-              <span class="insights__meta">{{ t('home.insights.author') }}</span>
+              <span class="insights__visual">
+                <img
+                  :src="visual(i)"
+                  alt=""
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                  aria-hidden="true"
+                />
+              </span>
+
+              <div class="insights__body">
+                <h3 class="ms-h3 insights__h">{{ item.title }}</h3>
+                <span class="insights__meta">{{ t('home.insights.author') }}</span>
               <span class="insights__cta">
                 <span>{{ t('home.insights.cardCta') }}</span>
                 <svg
@@ -39,6 +41,7 @@
                   />
                 </svg>
               </span>
+              </div>
             </RouterLink>
           </BaseCard>
         </li>
@@ -56,8 +59,13 @@ import { useHomeList } from '@/composables/home/useHomeList'
 const { t } = useI18n()
 const items = useHomeList('home.insights.items')
 
-/** The section's plate: the signal composition, drawn from the tokens. */
-const plate = `${import.meta.env.BASE_URL}visuals/insights-signal.svg`
+/**
+ * One composition per article, in the order the content file lists them:
+ * the decision, the readiness check, the website-or-app fork. Abstract marks
+ * drawn from the tokens — no photograph, nothing that imitates a real article.
+ */
+const VISUALS = ['insight-decision', 'insight-check', 'insight-fork']
+const visual = (i) => `${import.meta.env.BASE_URL}visuals/${VISUALS[i % VISUALS.length]}.svg`
 </script>
 
 <style scoped>
@@ -81,38 +89,42 @@ const plate = `${import.meta.env.BASE_URL}visuals/insights-signal.svg`
 
 .insights__card {
   width: 100%;
-}
-
-/* The section plate: one hairline composition above the cards. */
-.insights__plate {
-  margin-bottom: var(--ms-space-6);
-  /* The plate keeps the composition's own 16:3 ratio, so it is never cropped. */
-  aspect-ratio: 16 / 3;
   overflow: hidden;
-  border: 1px solid var(--ms-border);
-  border-radius: var(--ms-radius-card);
-  background: var(--ms-ivory);
-}
-
-.insights__plate img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-@media (max-width: 640px) {
-  .insights__plate {
-    aspect-ratio: 5 / 2;
-  }
 }
 
 .insights__link {
   display: flex;
   flex-direction: column;
-  gap: var(--ms-space-2);
   height: 100%;
-  padding: var(--ms-card-pad);
   color: inherit;
+}
+
+.insights__visual {
+  display: block;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  background: var(--ms-ivory);
+  border-bottom: 1px solid var(--ms-border);
+}
+
+.insights__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--ms-dur-state) var(--ms-ease);
+}
+
+.insights__link:hover .insights__visual img,
+.insights__link:focus-visible .insights__visual img {
+  transform: scale(1.02);
+}
+
+.insights__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ms-space-2);
+  flex: 1;
+  padding: var(--ms-card-pad);
 }
 
 .insights__link:focus-visible {
