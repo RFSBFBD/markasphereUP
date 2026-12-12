@@ -15,6 +15,7 @@ import { mkdirSync } from 'node:fs'
 import { readSession, purgeExpiredSessions } from './auth.js'
 import { attachSession } from './policies.js'
 import routes from './routes.js'
+import restRoutes from './rest.js'
 
 const PORT = Number(process.env.PORT || 3000)
 const HOST = process.env.HOST || '127.0.0.1'
@@ -42,6 +43,7 @@ export async function buildApp() {
   app.addHook('onRequest', attachSession(readSession))
 
   await app.register(routes)
+  await app.register(restRoutes)
 
   app.setErrorHandler((error, request, reply) => {
     request.log.error({ err: error }, 'request failed')

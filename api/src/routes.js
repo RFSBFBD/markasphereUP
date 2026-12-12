@@ -17,7 +17,7 @@ import {
   COOKIE_NAME,
   cookieOptions
 } from './auth.js'
-import { pick, requireAdmin, WRITABLE } from './policies.js'
+import { pick, requireAdmin } from './policies.js'
 
 const UPLOAD_DIR = resolve(process.env.UPLOAD_DIR || './uploads')
 const MAX_UPLOAD = 10 * 1024 * 1024
@@ -118,7 +118,7 @@ export default async function routes(app) {
     })
 
     app.post(`/api/${table}`, { preHandler: requireAdmin }, async (request, reply) => {
-      const body = pick(table, request.body)
+      const body = await pick(table, request.body)
       if (!body.slug && table !== 'team_members') {
         return reply.code(400).send({ error: 'الـslug مطلوب' })
       }
@@ -134,7 +134,7 @@ export default async function routes(app) {
     })
 
     app.patch(`/api/${table}/:id`, { preHandler: requireAdmin }, async (request, reply) => {
-      const body = pick(table, request.body)
+      const body = await pick(table, request.body)
       const keys = Object.keys(body)
       if (!keys.length) return reply.code(400).send({ error: 'مفيش حقول' })
       const sets = keys.map((k, i) => `${k} = $${i + 1}`)
@@ -160,7 +160,7 @@ export default async function routes(app) {
   })
 
   app.put('/api/site_settings', { preHandler: requireAdmin }, async (request) => {
-    const body = pick('site_settings', request.body)
+    const body = await pick('site_settings', request.body)
     const { rows: existing } = await query('select id from site_settings limit 1')
     if (!existing[0]) {
       const keys = Object.keys(body)

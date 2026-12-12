@@ -127,10 +127,72 @@ for (const post of posts) {
   inserted += rowCount
 }
 
+
+/* ---------- categories, folders, media and a project gallery ---------- */
+// The dashboard reads these; without them its lists look broken on day one.
+const categories = [
+  { slug: 'branding', name_ar: 'هوية بصرية', name_en: 'Branding', sort_order: 1 },
+  { slug: 'web', name_ar: 'مواقع', name_en: 'Web', sort_order: 2 },
+  { slug: 'marketing', name_ar: 'تسويق', name_en: 'Marketing', sort_order: 3 }
+]
+for (const category of categories) {
+  const { rowCount } = await query(
+    `insert into project_categories (slug, name_ar, name_en, sort_order)
+     values ($1,$2,$3,$4) on conflict (slug) do nothing`,
+    [category.slug, category.name_ar, category.name_en, category.sort_order]
+  )
+  inserted += rowCount
+}
+
+for (const folder of [
+  { name: 'المشاريع', module: 'projects', sort_order: 1 },
+  { name: 'المقالات', module: 'posts', sort_order: 2 }
+]) {
+  const { rows } = await query('select id from media_folders where name = $1', [folder.name])
+  if (!rows[0]) {
+    await query('insert into media_folders (name, module, sort_order) values ($1,$2,$3)',
+      [folder.name, folder.module, folder.sort_order])
+    inserted += 1
+  }
+}
+
+// Real files that ship with the site, so the media library shows actual images.
+for (const [name, url] of [
+  ['هوية — علامة', '/visuals/svc-identity.svg'],
+  ['بنية المشروع', '/visuals/work-structure.svg'],
+  ['مدار الهيرو', '/visuals/hero-orbit.svg']
+]) {
+  const { rows } = await query('select id from media where url = $1', [url])
+  if (!rows[0]) {
+    await query(
+      'insert into media (name, folder, url, path, size, mime, module) values ($1,$2,$3,$4,$5,$6,$7)',
+      [name, 'visuals', url, url.replace(/^\//, ''), 0, 'image/svg+xml', 'projects']
+    )
+    inserted += 1
+  }
+}
+
+// A gallery on the first demo project, so the project screen has pictures.
+const { rows: firstProject } = await query("select id from projects where slug = 'demo-visual-identity'")
+if (firstProject[0]) {
+  const { rows: existingGallery } = await query(
+    'select id from project_gallery where project_id = $1', [firstProject[0].id]
+  )
+  if (!existingGallery.length) {
+    for (const [index, image] of ['/visuals/svc-identity.svg', '/visuals/hero-orbit.svg'].entries()) {
+      await query(
+        'insert into project_gallery (project_id, image, sort_order) values ($1,$2,$3)',
+        [firstProject[0].id, image, index]
+      )
+      inserted += 1
+    }
+  }
+}
+
 const { rows: settings } = await query('select count(*)::int as n from site_settings')
 if (settings[0].n === 0) {
   await query(
-    `insert into site_settings (site_name_ar, site_name_en, email, description_ar, description_en)
+    `insert into site_settings (site_name_ar, site_name_en, company_email, site_description_ar, site_description_en)
      values ($1,$2,$3,$4,$5)`,
     ['ماركا سفير', 'MarkaSphere', 'markasphere@gmail.com',
       'استوديو هوية وتصميم.', 'A brand and design studio.']
