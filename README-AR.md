@@ -63,3 +63,43 @@ npm run visuals    # يعيد توليد الـ7+2 تكوينات البصرية
 ---
 
 _النسخة دي من فرع `feat/identity-system-homepage`. مفيش نشر ولا لمس للموقع اللايف._
+
+---
+
+## الداشبورد + الداتابيز (Docker) — لسه تحت الإنشاء
+
+القسم ده بيتحوّل لـ«شغّال بالكامل» لما نوصل الواجهة بالـAPI. اللي موجود دلوقتي:
+
+- `api/` — سيرفر Fastify فيه تسجيل دخول (argon2id + جلسات في الداتابيز)،
+  وCRUD للمشاريع والمقالات والفريق والإعدادات والوارد، ورفع صور.
+- `docker-compose.yml` — Postgres + API + الموقع، كله على جهازك.
+- `api/schema/001_schema.sql` — نفس جداول Supabase بدون RLS (الأذونات في الكود).
+
+### تشغيله
+
+```bash
+cp .env.example .env      # غيّر POSTGRES_PASSWORD لرقم طويل
+docker compose up -d --build
+# الموقع: http://localhost:8080
+```
+
+أول مرة الـAPI بيعمل migrate + seed لوحده (3 مشاريع و3 مقالات تجريبية).
+
+### إنشاء حساب أدمن
+
+```bash
+docker compose exec api node src/cli/create-admin.js you@example.com 'كلمة-سر-طويلة'
+```
+
+### API لوحده (بدون Docker) للتطوير
+
+```bash
+cd api
+npm install
+export DATABASE_URL='postgres://user:pass@127.0.0.1:5432/markasphere'
+npm run migrate && node src/cli/seed.js
+node src/cli/create-admin.js you@example.com 'كلمة-سر-طويلة'
+npm start            # على 127.0.0.1:3000
+```
+
+ولو بتشغّل `npm run dev` في الجذر، vite بيحوّل `/api` و`/media` على 3000 لوحده.
