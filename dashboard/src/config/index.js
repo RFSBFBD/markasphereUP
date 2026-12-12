@@ -1,1 +1,0 @@
-export { supabaseConfig } from './supabase'
