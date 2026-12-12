@@ -215,8 +215,27 @@ onMounted(() => {
 
 .contact-form {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
   gap: var(--space-4xl);
+}
+
+.contact-form > * {
+  min-width: 0;
+}
+
+/* The two-column form had no narrow-screen rules: on a phone the fields were
+   pushed off the left edge. One column, then one field per row. */
+@media (max-width: 900px) {
+  .contact-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ms-space-7);
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-form__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .contact-form__info-title {
