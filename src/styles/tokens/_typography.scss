@@ -1,77 +1,127 @@
+/* ============================================================
+   MarkaSphere — Typography tokens
+   Source: «MarkaSphere — Color and Typography Guide v1.1»
+   Sizes follow the guide's site table. Values are listed
+   Arabic first, English second, as in the guide.
+   ============================================================ */
+
 :root {
-  /* =========================
-     Font Families
-     ========================= */
+  /* ---------- Families ---------- */
+  --font-ar-heading: "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif; /* short AR headings */
+  --font-ar-heading-long: "Noto Sans Arabic", "Noto Kufi Arabic", sans-serif; /* long AR headings, subtitles */
+  --font-ar-body: "Noto Sans Arabic", "Geist", sans-serif; /* AR paragraphs, buttons, menus */
+  --font-en: "Geist", "Noto Sans Arabic", sans-serif; /* EN headings, body, buttons, menus */
 
-  /* Arabic Display — Headlines */
-  --font-ar-h1: "Noto Kufi Arabic", sans-serif;
-  --font-ar-h2: "Noto Kufi Arabic", sans-serif;
-  --font-ar-h3: "Noto Kufi Arabic", sans-serif;
-
-  /* Arabic Body */
-  --font-ar-body: "Noto Sans Arabic", sans-serif;
-
-  /* English Display — Hero / Logo */
-  --font-en-h1: "Canela Condensed", serif;
-
-  /* English Secondary */
-  --font-en-h2: "Geist", sans-serif;
-  --font-en-h3: "Geist", sans-serif;
-
-  /* English Body */
-  --font-en-body: "Geist", sans-serif;
-
-  /* Legacy aliases */
-  --font-display-ar: var(--font-ar-h1);
-  --font-display-en: var(--font-en-h1);
+  /* Legacy family aliases */
+  --font-ar-h1: var(--font-ar-heading);
+  --font-ar-h2: var(--font-ar-heading-long);
+  --font-ar-h3: var(--font-ar-heading-long);
+  --font-en-h1: var(--font-en); /* was "Canela Condensed" — removed from the system */
+  --font-en-h2: var(--font-en);
+  --font-en-h3: var(--font-en);
+  --font-en-body: var(--font-en);
+  --font-display-ar: var(--font-ar-heading);
+  --font-display-en: var(--font-en);
   --font-body-ar: var(--font-ar-body);
-  --font-body-en: var(--font-en-body);
+  --font-body-en: var(--font-en);
 
-  /* =========================
-     Font Weights
-     ========================= */
-
+  /* ---------- Weights ---------- */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
-  --weight-bold: 800;
-  --weight-black: 900;
+  --weight-bold: 600;
+  --weight-black: 600;
 
-  /* =========================
-     Desktop Type Scale (base)
-     ========================= */
+  /* ---------- Display size (hero) ----------
+     The guide sets H1 at 40/44 desktop and calls its sizes
+     "a starting point to be reviewed at real size". The hero
+     uses one documented step above H1, with the same weights
+     and the same AR/EN line-height logic. */
+  --fs-display: clamp(40px, 5.2vw, 72px);
+  --fs-display-en: clamp(44px, 5.6vw, 80px);
+  --lh-display-ar: 1.35;
+  --lh-display-en: 1.08;
 
-  --text-display-xl: 80px;
-  --text-display-lg: 64px;
-  --text-display-md: 52px;
+  /* ---------- Site sizes ---------- */
+  --fs-h1: 40px; /* AR, desktop */
+  --fs-h1-en: 44px; /* EN, desktop */
+  --fs-h1-sm: 28px; /* AR, mobile */
+  --fs-h1-sm-en: 32px; /* EN, mobile */
+  --fs-h2: 24px; /* subtitle, both */
+  --fs-h3: 20px; /* card headings */
+  --fs-body: 18px; /* AR */
+  --fs-body-en: 16px; /* EN */
+  --fs-btn: 16px; /* buttons and menus */
+  --fs-small: 15px;
+  --fs-caption: 13px;
+  --fs-eyebrow: 13px;
 
-  --text-h1: 44px;
-  --text-h2: 36px;
-  --text-h3: 28px;
-  --text-h4: 22px;
-  --text-h5: 18px;
-
-  --text-body-lg: 18px;
-  --text-body: 16px;
-
-  --text-small: 14px;
-  --text-caption: 12px;
-
-  /* =========================
-     Line Heights
-     ========================= */
-
-  --lh-display: 1.1;
-  --lh-heading: 1.3;
+  /* ---------- Line heights ---------- */
+  --lh-h1: 1.5;
+  --lh-h1-en: 1.2;
+  --lh-h1-sm: 1.5;
+  --lh-h1-sm-en: 1.25;
+  --lh-h2: 1.5;
+  --lh-h2-en: 1.3;
+  --lh-h3: 1.5;
+  --lh-h3-en: 1.3;
   --lh-body: 1.8;
+  --lh-body-en: 1.6;
+  --lh-btn: 1.5;
+  --lh-btn-en: 1.4;
   --lh-tight: 1.2;
 
-  /* =========================
-     Letter Spacing
-     ========================= */
+  /* ---------- Tracking ---------- */
+  --ls-heading: 0;
+  --ls-heading-en: -0.01em;
+  --ls-eyebrow: 0.08em;
 
-  --ls-display: -0.02em;
-  --ls-heading: -0.01em;
+  /* ---------- Rhythm ---------- */
+  --paragraph-gap: 12px;
+
+  /* ============================================================
+     Legacy size aliases used by existing views
+     ============================================================ */
+  --text-h1: var(--fs-h1);
+  --text-h2: var(--fs-h2);
+  --text-h3: var(--fs-h3);
+  --text-h4: 17px;
+  --text-h5: 15px;
+  --text-body-lg: var(--fs-body);
+  --text-body: 16px;
+  --text-small: 14px;
+  --text-caption: var(--fs-caption);
+
+  --text-display-xl: 56px;
+  --text-display-lg: 48px;
+  --text-display-md: 40px;
+
+  --lh-display: var(--lh-display-ar);
+  --lh-heading: 1.4;
+  --lh-heading-en: 1.25;
+
+  --ls-display: -0.01em;
   --ls-normal: 0;
   --ls-wide: 0.04em;
+}
+
+/* ---------- Mobile site sizes (guide) ---------- */
+@media (max-width: 640px) {
+  :root {
+    --fs-h1: var(--fs-h1-sm);
+    --fs-h1-en: var(--fs-h1-sm-en);
+    --text-h1: var(--fs-h1-sm);
+    --text-h2: var(--fs-h2);
+    --text-display-xl: 32px;
+    --text-display-lg: 30px;
+    --text-display-md: 28px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  :root {
+    --text-display-xl: 40px;
+    --text-display-lg: 36px;
+    --text-display-md: 32px;
+  }
 }

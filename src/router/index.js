@@ -3,14 +3,12 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import { registerDashboardRoutes } from '@/dashboard/router'
 
-const DEFAULT_DESC = 'MarkaSphere - وكالة رقمية متخصصة في تصميم وتطوير التجارب الرقمية المتميزة للعلامات التجارية. نبني المواقع والهويات البصرية والأنيميشن الاحترافي.'
-
 const routes = [
   {
     path: '/',
     name: 'home',
     component: HomeView,
-    meta: { title: 'MarkaSphere | وكالة رقمية premium', description: DEFAULT_DESC }
+    meta: { title: 'ماركاسفير | وكالة تسويق وإبداع وتصميم وتطوير رقمي', description: 'تطوّر ماركاسفير حضور الشركات عبر الهوية البصرية وبروفايلات الشركات والمحتوى والحملات وتصميم وتطوير المواقع وتطبيقات الموبايل.' }
   },
   {
     path: '/about',

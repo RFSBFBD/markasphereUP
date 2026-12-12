@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "title": "MarkaSphere | Creative, Marketing & Digital Development Agency",
+    "description": "MarkaSphere helps companies present their expertise through visual identities, company profiles, content, campaigns, websites and mobile apps."
+  },
+  "hero": {
+    "eyebrow": "Creative & marketing agency",
+    "line1": "A presence that",
+    "line2": "reflects your expertise",
+    "intro": "We help companies present their expertise through visual identities, company profiles, content, campaigns, websites and mobile apps.",
+    "cta": "Discuss your project"
+  },
+  "process": {
+    "title": "From the first brief to handover",
+    "items": [
+      {
+        "title": "Understand the brief",
+        "text": "We identify who the work is for and what they need to understand or do."
+      },
+      {
+        "title": "Set the direction",
+        "text": "An early concept lets you see how the idea will work in practice."
+      },
+      {
+        "title": "Build and refine",
+        "text": "We develop the work in stages and review the copy, design or functionality with your team."
+      },
+      {
+        "title": "Test and deliver",
+        "text": "We check the finished work in context and prepare it for print, publication or launch."
+      }
+    ]
+  },
+  "intro": {
+    "title": "Make your expertise clear from the first meeting",
+    "text": "A prospective client may read your company profile before you meet, then review your site with their team before making a decision. We organise what they need to know about your business and carry it across a visual identity, content and digital experiences that give them a clear, consistent picture of your work.",
+    "cta": "Meet MarkaSphere"
+  },
+  "services": {
+    "title": "Build a stronger presence where customers meet you",
+    "cardCta": "Explore service",
+    "all": "All services",
+    "items": [
+      { "title": "Visual Identity" },
+      { "title": "Company Profiles" },
+      { "title": "Website Design & Development" },
+      { "title": "Mobile Apps" }
+    ]
+  },
+  "questions": {
+    "title": "Before we begin your project",
+    "items": [
+      {
+        "q": "Which service should we start with?",
+        "a": "Start with the decision closest to you. A new brand may need a visual identity. An upcoming meeting or partnership may call for a company profile. If customers need to book or request a service, we look at where that step happens and how to make it easier."
+      },
+      {
+        "q": "Can more than one service be part of the same project?",
+        "a": "Yes. A project can start with the identity and extend to the company profile, website and launch materials. We agree the order and deliverables so each stage builds on the decisions already approved."
+      },
+      {
+        "q": "What do you need to prepare a proposal?",
+        "a": "Tell us about your business, your goal and the date you are working towards. Include any relevant materials so we can discuss scope, timing and cost."
+      }
+    ]
+  },
+  "principles": {
+    "title": "What we agree before work begins",
+    "items": [
+      {
+        "title": "Clear objective",
+        "text": "We agree what your audience needs to see, understand or do."
+      },
+      {
+        "title": "Defined scope",
+        "text": "You know what we will deliver and how the work will progress."
+      },
+      {
+        "title": "Early direction",
+        "text": "You can review a sample or prototype while there is still room to refine it."
+      },
+      {
+        "title": "Planned reviews",
+        "text": "We agree when your project lead will review the work and how to share feedback."
+      },
+      {
+        "title": "Ready-to-use files",
+        "text": "We prepare the agreed versions for their intended medium, from print to mobile screens."
+      },
+      {
+        "title": "Clear handover",
+        "text": "We document what is delivered and any publishing or follow-up included in the scope."
+      }
+    ]
+  },
+  "work": {
+    "title": "Selected work",
+    "all": "View all work",
+    "cardCta": "View project",
+    "items": [
+      {
+        "category": "Company Profile",
+        "title": "Al Manzuma Contracting",
+        "text": "A corporate profile that brings together contracting services, project experience and supporting certifications."
+      },
+      {
+        "category": "Company Profile",
+        "title": "BRIDGE Industrial Supplies & Engineering Solutions",
+        "text": "Arabic and English profiles that organise industrial supplies, fabrication and engineering services by area of work."
+      },
+      {
+        "category": "Visual Content Design",
+        "title": "ClickTrans",
+        "text": "A visual series that makes translation topics easier to understand by focusing on one meaningful detail in each document."
+      },
+      {
+        "category": "Company Profile",
+        "title": "Right Road Contracting & Supplies",
+        "text": "A corporate profile that explains how contracting, supplies and consultancy fit within one company."
+      }
+    ]
+  },
+  "marquee": {
+    "items": [
+      "Visual Identity",
+      "Company Profiles",
+      "Design & Content",
+      "Websites & Online Stores",
+      "Mobile Apps",
+      "Paid Campaigns"
+    ]
+  },
+  "insights": {
+    "title": "Decisions that shape your brand",
+    "cardCta": "Read article",
+    "author": "MarkaSphere Editorial",
+    "items": [
+      { "title": "What should decision-makers see in your company profile?" },
+      { "title": "How do you test your visual identity before launch?" },
+      { "title": "Website or mobile app? How to choose where to start" }
+    ]
+  },
+  "sectors": {
+    "title": "Sectors represented in our work",
+    "items": ["Contracting", "Industrial Supplies", "Fit-out & Finishing", "Translation"]
+  }
+}

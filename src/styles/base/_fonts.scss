@@ -1,87 +1,99 @@
 /* ==================================================
-   CANELA CONDENSED
+   MarkaSphere — Typography files
+   Guide v1.1: Noto Kufi Arabic 500/600 (short AR headings),
+   Noto Sans Arabic 400/500/600 (AR headings, subtitles, body),
+   Geist 400/500/600 (English).
+   All faces are woff2, subset with full OpenType layout features
+   (--layout-features='*') so Arabic shaping, ligatures and mark
+   positioning stay intact. Arabic and Latin are split with
+   unicode-range, so each script downloads only its own file.
 ================================================== */
 
-@font-face {
-  font-family: "Canela Condensed";
-  src: url("@/assets/fonts/CanelaCondensed-Bold-Trial.otf")
-    format("opentype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* ==================================================
-   GEIST
-================================================== */
+/* ---------- Geist · Latin ---------- */
 
 @font-face {
   font-family: "Geist";
-  src: url("@/assets/fonts/Geist-Regular.ttf")
-    format("truetype");
+  src: url("@/assets/fonts/Geist-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122,
+    U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
   font-family: "Geist";
-  src: url("@/assets/fonts/Geist-Medium.ttf")
-    format("truetype");
+  src: url("@/assets/fonts/Geist-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
-}
-
-/* ==================================================
-   NOTO KUFI ARABIC
-================================================== */
-
-@font-face {
-  font-family: "Noto Kufi Arabic";
-  src: url("@/assets/fonts/Noto Kufi Arabic-500.ttf")
-    format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122,
+    U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Noto Kufi Arabic";
-  src: url("@/assets/fonts/Noto Kufi Arabic-600.ttf")
-    format("truetype");
+  font-family: "Geist";
+  src: url("@/assets/fonts/Geist-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122,
+    U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@font-face {
-  font-family: "Noto Kufi Arabic";
-  src: url("@/assets/fonts/Noto Kufi Arabic-800.ttf")
-    format("truetype");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Noto Kufi Arabic";
-  src: url("@/assets/fonts/Noto Kufi Arabic-900.ttf")
-    format("truetype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* ==================================================
-   NOTO SANS ARABIC
-================================================== */
+/* ---------- Noto Sans Arabic · Arabic ---------- */
 
 @font-face {
   font-family: "Noto Sans Arabic";
-  src: url("@/assets/fonts/Noto Sans Arabic-Regular.ttf")
-    format("truetype");
+  src: url("@/assets/fonts/NotoSansArabic-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+08A0-08FF,
+    U+200C-200F, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("@/assets/fonts/NotoSansArabic-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+08A0-08FF,
+    U+200C-200F, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("@/assets/fonts/NotoSansArabic-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+08A0-08FF,
+    U+200C-200F, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* ---------- Noto Kufi Arabic · Arabic headings ---------- */
+
+@font-face {
+  font-family: "Noto Kufi Arabic";
+  src: url("@/assets/fonts/NotoKufiArabic-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+08A0-08FF,
+    U+200C-200F, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: "Noto Kufi Arabic";
+  src: url("@/assets/fonts/NotoKufiArabic-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+08A0-08FF,
+    U+200C-200F, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
 }

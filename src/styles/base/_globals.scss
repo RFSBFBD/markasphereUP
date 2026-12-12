@@ -5,23 +5,46 @@ html {
 
 /* =========================
    Base Typography
+   Guide: AR paragraphs Noto Sans Arabic 400 · 18/1.8
+          EN paragraphs Geist 400 · 16/1.6
    ========================= */
 
 body {
   font-family: var(--font-ar-body);
-  font-size: var(--text-body);
+  font-size: var(--fs-body);
   font-weight: var(--weight-regular);
   line-height: var(--lh-body);
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--ms-ivory);
+  color: var(--ms-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
+html[dir="ltr"] body {
+  font-family: var(--font-en);
+  font-size: var(--fs-body-en);
+  line-height: var(--lh-body-en);
+}
+
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
   padding: 0;
+  font-family: var(--font-ar-heading-long);
+  font-weight: var(--weight-semibold);
+  color: var(--ms-midnight);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-heading);
+}
+
+html[dir="ltr"] h1,
+html[dir="ltr"] h2,
+html[dir="ltr"] h3,
+html[dir="ltr"] h4,
+html[dir="ltr"] h5,
+html[dir="ltr"] h6 {
+  font-family: var(--font-en);
+  letter-spacing: var(--ls-heading-en);
 }
 
 p {
@@ -55,35 +78,15 @@ button, a, [role="button"] {
 }
 
 /* =========================
-   Button Base System
-   ========================= */
-
-/* =========================
-   Glass Effect
-   ========================= */
-
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-none);
-}
-
-/* =========================
    Focus States
    ========================= */
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
+  border-radius: 4px;
 }
 
 /* =========================
@@ -110,11 +113,56 @@ button:focus-visible {
 }
 
 /* =========================
+   Scroll reveal
+   Guide: calm, slow, ease-out. No parallax, no fast motion.
+   ========================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--ms-reveal-shift));
+  transition: opacity var(--ms-dur-reveal) var(--ms-ease),
+    transform var(--ms-dur-reveal) var(--ms-ease);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Children arrive in sequence — the rhythm of the page. */
+.reveal--stagger > * {
+  opacity: 0;
+  transform: translateY(calc(var(--ms-reveal-shift) * 0.7));
+  transition: opacity var(--ms-dur-reveal) var(--ms-ease),
+    transform var(--ms-dur-reveal) var(--ms-ease);
+}
+
+.reveal--stagger.is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal--stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
+.reveal--stagger.is-visible > *:nth-child(2) { transition-delay: var(--ms-reveal-stagger); }
+.reveal--stagger.is-visible > *:nth-child(3) { transition-delay: calc(var(--ms-reveal-stagger) * 2); }
+.reveal--stagger.is-visible > *:nth-child(4) { transition-delay: calc(var(--ms-reveal-stagger) * 3); }
+.reveal--stagger.is-visible > *:nth-child(5) { transition-delay: calc(var(--ms-reveal-stagger) * 4); }
+.reveal--stagger.is-visible > *:nth-child(6) { transition-delay: calc(var(--ms-reveal-stagger) * 5); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal--stagger > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================
    RTL Eyebrow / Tag Labels
-   In Arabic the small uppercase "eyebrow" labels are localized
-   Arabic strings, so they must use the Arabic font and not be
-   uppercased (uppercase has no effect on Arabic and the EN font
-   renders Arabic poorly).
+   Small "eyebrow" labels are localized Arabic strings, so they
+   use the Arabic face and are never uppercased or letter-spaced.
    ========================= */
 
 [dir="rtl"] .page-hero__tag,
@@ -135,39 +183,4 @@ button:focus-visible {
   font-family: var(--font-ar-body);
   text-transform: none;
   letter-spacing: 0;
-}
-
-/* =========================
-   Responsive Typography Scale
-   ========================= */
-
-@media (max-width: 640px) {
-  :root {
-    --text-display-xl: 36px;
-    --text-display-lg: 32px;
-    --text-display-md: 28px;
-
-    --text-h1: 26px;
-    --text-h2: 22px;
-    --text-h3: 20px;
-    --text-h4: 17px;
-    --text-h5: 15px;
-
-    --text-body-lg: 16px;
-    --text-body: 15px;
-  }
-}
-
-@media (min-width: 641px) and (max-width: 1024px) {
-  :root {
-    --text-display-xl: 52px;
-    --text-display-lg: 44px;
-    --text-display-md: 38px;
-
-    --text-h1: 36px;
-    --text-h2: 30px;
-    --text-h3: 24px;
-    --text-h4: 20px;
-    --text-h5: 17px;
-  }
 }

@@ -1,31 +1,62 @@
+/* ============================================================
+   MarkaSphere — Spacing tokens
+   One scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 128
+   Components reference tokens only, never raw pixel values.
+   ============================================================ */
+
 :root {
-  --space-2xs: 0.25rem;
-  --space-xs: 0.5rem;
+  --ms-space-1: 4px;
+  --ms-space-2: 8px;
+  --ms-space-3: 12px;
+  --ms-space-4: 16px;
+  --ms-space-5: 24px;
+  --ms-space-6: 32px;
+  --ms-space-7: 48px;
+  --ms-space-8: 64px;
+  --ms-space-9: 96px;
+  --ms-space-10: 128px;
 
-  --space-sm: 0.75rem;
-  --space-md: 1rem;
+  /* Section rhythm */
+  --ms-section-y: clamp(var(--ms-space-8), 7vw, var(--ms-space-10));
+  --ms-section-y-tight: clamp(var(--ms-space-7), 5vw, var(--ms-space-9));
+  --ms-section-head-gap: clamp(var(--ms-space-6), 4vw, var(--ms-space-7));
 
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
+  /* Grid gaps */
+  --ms-gap-grid: clamp(var(--ms-space-3), 1.4vw, var(--ms-space-5));
+  --ms-gap-columns: clamp(var(--ms-space-6), 6vw, var(--ms-space-9));
 
-  --space-2xl: 3rem;
-  --space-3xl: 4rem;
+  /* Card interior */
+  --ms-card-pad: clamp(var(--ms-space-5), 1.9vw, var(--ms-space-6));
 
-  --space-4xl: 6rem;
-  --space-5xl: 8rem;
-  --space-6xl: 10rem;
-
+  /* Layout */
   --container-width: 1280px;
-  --container-padding: var(--space-lg);
+  --container-padding: var(--ms-space-5);
+  --ms-header-height: 72px;
+
+  /* ============================================================
+     Legacy aliases — same values, rem-based names used by
+     existing views. Kept so other pages do not shift.
+     ============================================================ */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+  --space-6xl: 160px;
 }
 
 @media (max-width: 640px) {
   :root {
-    --space-2xl: 2rem;
-    --space-3xl: 2.5rem;
-    --space-4xl: 3.5rem;
-    --space-5xl: 5rem;
-    --space-6xl: 6rem;
-    --container-padding: var(--space-md);
+    --container-padding: var(--ms-space-4);
+    --space-2xl: 32px;
+    --space-3xl: 40px;
+    --space-4xl: 56px;
+    --space-5xl: 80px;
+    --space-6xl: 96px;
   }
 }
