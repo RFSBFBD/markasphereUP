@@ -22,6 +22,14 @@ const INNER = 'ms-word__i'
 export function splitWords(el) {
   if (!el) return []
 
+  // Already split (the reveal system can run twice on one page: once when the
+  // shell mounts, once when a lazy route resolves). Hand back the words that
+  // are already there instead of returning nothing and leaving them hidden.
+  const existing = el.querySelectorAll(`.${INNER}`)
+  if (existing.length && el.querySelectorAll(`.${WORD}`).length === existing.length) {
+    return Array.from(existing)
+  }
+
   // Plain text only: every child must be a text node.
   const children = Array.from(el.childNodes)
   const isPlain = children.length > 0 && children.every((node) => node.nodeType === Node.TEXT_NODE)

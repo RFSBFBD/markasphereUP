@@ -190,6 +190,9 @@ export function initReveals(scope) {
       heroItems.forEach((item) => {
         const words = wordsByHeading.get(item)
         if (words && words.length) {
+          // The heading element itself is only a wrapper here: the words carry
+          // the motion, so the wrapper must not stay hidden by the motion gate.
+          gsap.set(item, { opacity: 1 })
           // Added straight to the timeline: a paused tween would never play.
           words.forEach((word) => {
             word.style.willChange = 'transform, opacity'

@@ -1,14 +1,10 @@
 <template>
   <div class="portfolio-page">
-    <section class="page-hero">
-      <div class="container">
-        <p class="page-hero__tag" ref="heroTag">{{ t('pageHero.portfolio.tag') }}</p>
-        <h1 class="page-hero__title" ref="heroTitle">{{ t('pageHero.portfolio.title') }}</h1>
-        <p class="page-hero__desc" ref="heroDesc">
-          {{ t('pageHero.portfolio.desc') }}
-        </p>
-      </div>
-    </section>
+    <PageHero
+      :tag="t('pageHero.portfolio.tag')"
+      :title="t('pageHero.portfolio.title')"
+      :description="t('pageHero.portfolio.desc')"
+    />
 
     <section class="portfolio-archive">
       <div class="container">
@@ -64,7 +60,7 @@
 <script setup>
 import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { usePageLoadAnimation } from '@/composables/animations/useMotionSystem'
+import PageHero from '@/components/base/PageHero.vue'
 import { useScrollReveal } from '@/composables/animations/useMotionSystem'
 import PortfolioCard from '@/components/portfolio/PortfolioCard.vue'
 import { projectsPublicService } from '@/data/portfolio/projects/publicService'
@@ -72,14 +68,10 @@ import { PORTFOLIO_FILTERS, getCategoryLabel } from '@/constants/categories'
 import { MOTION, isMobile } from '@/composables/animations/motion.config'
 import '@/styles/sections/portfolio.css'
 
-const { heroEntrance } = usePageLoadAnimation()
 const { staggerCards } = useScrollReveal()
 
 const { t, locale } = useI18n()
 
-const heroTag = ref(null)
-const heroTitle = ref(null)
-const heroDesc = ref(null)
 const gridRef = ref(null)
 
 const allProjects = ref([])
@@ -166,45 +158,12 @@ async function loadProjects() {
 watch(search, () => { visibleCount.value = PAGE_SIZE })
 
 onMounted(() => {
-  heroEntrance({
-    tag: heroTag.value,
-    lines: [heroTitle.value],
-    desc: heroDesc.value
-  })
+  // The page hero now enters through the shared reveal system.
   loadProjects()
 })
 </script>
 
 <style scoped>
-.page-hero {
-  padding: 160px 0 80px;
-  text-align: center;
-}
-
-.page-hero__tag {
-  font-family: var(--font-body-en);
-  font-size: var(--text-small);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--color-accent);
-  margin-bottom: var(--space-md);
-}
-
-.page-hero__title {
-  font-family: var(--font-display-ar);
-  font-size: var(--text-display-xl);
-  color: var(--color-text);
-  margin-bottom: var(--space-md);
-}
-
-.page-hero__desc {
-  font-family: var(--font-body-ar);
-  font-size: var(--text-body-lg);
-  color: var(--color-text-muted);
-  max-width: 560px;
-  margin: 0 auto;
-}
-
 .portfolio-archive { padding: var(--space-3xl) 0 var(--space-4xl); }
 
 .portfolio-archive__controls {
@@ -299,18 +258,9 @@ onMounted(() => {
 
 .archive-more-btn:hover { background: var(--color-accent); color: #fff; }
 
-@media (max-width: 1024px) {
-  .portfolio-archive__grid { grid-template-columns: repeat(2, 1fr); }
-}
 
-@media (max-width: 768px) {
-  .page-hero {
-    padding: 120px 0 56px;
-  }
-  .page-hero__title {
-    font-size: var(--text-h1);
-  }
-}
+
+
 
 @media (max-width: 640px) {
   .portfolio-archive__controls { flex-direction: column; align-items: stretch; }

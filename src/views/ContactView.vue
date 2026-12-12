@@ -1,14 +1,10 @@
 <template>
   <div class="contact-page">
-    <section class="page-hero">
-      <div class="container">
-        <p class="page-hero__tag">{{ t('pageHero.contact.tag') }}</p>
-        <h1 class="page-hero__title">{{ t('pageHero.contact.title') }}</h1>
-        <p class="page-hero__desc">
-          {{ t('pageHero.contact.desc') }}
-        </p>
-      </div>
-    </section>
+    <PageHero
+      :tag="t('pageHero.contact.tag')"
+      :title="t('pageHero.contact.title')"
+      :description="t('pageHero.contact.desc')"
+    />
 
     <BaseSection>
       <div class="contact-form">
@@ -142,6 +138,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import PageHero from '@/components/base/PageHero.vue'
 import BaseSection from '@/components/base/BaseSection.vue'
 import { SITE } from '@/components/constants/site'
 import { contactMessageService } from '@/services/contactMessageService'
@@ -208,34 +205,13 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.page-hero {
-  padding: 160px 0 80px;
-  text-align: center;
-}
 
-.page-hero__tag {
-  font-family: var(--font-body-en);
-  font-size: var(--text-small);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--color-accent);
-  margin-bottom: var(--space-md);
-}
 
-.page-hero__title {
-  font-family: var(--font-display-ar);
-  font-size: var(--text-display-xl);
-  color: var(--color-text);
-  margin-bottom: var(--space-md);
-}
 
-.page-hero__desc {
-  font-family: var(--font-body-ar);
-  font-size: var(--text-body-lg);
-  color: var(--color-text-muted);
-  max-width: 560px;
-  margin: 0 auto;
-}
+
+
+
+
 
 .contact-form {
   display: grid;
@@ -424,22 +400,5 @@ onMounted(() => {
   border: 1px solid #dc2626;
 }
 
-@media (max-width: 768px) {
-  .contact-form {
-    grid-template-columns: 1fr;
-    gap: var(--space-2xl);
-  }
 
-  .page-hero {
-    padding: 120px 0 56px;
-  }
-
-  .page-hero__title {
-    font-size: var(--text-h1);
-  }
-
-  .contact-form__row {
-    grid-template-columns: 1fr;
-  }
-}
 </style>
