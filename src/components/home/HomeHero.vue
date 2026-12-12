@@ -20,8 +20,11 @@
         </p>
 
         <h1 class="hero__title">
-          <span class="hero__line" data-hero-item>{{ t('home.hero.line1') }}</span>
-          <span class="hero__line" data-hero-item>{{ t('home.hero.line2') }}</span>
+          <span class="hero__line" data-hero-item data-split>{{ t('home.hero.line1') }}</span>{{ ' ' }}<span
+            class="hero__line"
+            data-hero-item
+            data-split
+          >{{ t('home.hero.line2') }}</span>
         </h1>
       </div>
 

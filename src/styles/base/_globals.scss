@@ -137,6 +137,27 @@ html.ms-motion .reveal--stagger > * {
 }
 
 /* =========================
+   Word reveal
+   A heading is rebuilt as word spans by
+   src/composables/animations/splitText.js. The spans add no characters, so
+   the text stays selectable, copyable and in the HTML.
+   ========================= */
+
+.ms-word {
+  display: inline-block;
+}
+
+html.ms-motion [data-split] .ms-word__i {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ms-motion [data-split] .ms-word__i {
+    opacity: 1;
+  }
+}
+
+/* =========================
    RTL Eyebrow / Tag Labels
    Small "eyebrow" labels are localized Arabic strings, so they
    use the Arabic face and are never uppercased or letter-spaced.

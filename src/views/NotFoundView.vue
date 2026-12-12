@@ -7,7 +7,7 @@
           {{ t('notFound.code') }}
         </p>
 
-        <h1 class="not-found__title">{{ t('notFound.title') }}</h1>
+        <h1 class="not-found__title" data-split>{{ t('notFound.title') }}</h1>
 
         <p class="not-found__heading">{{ t('notFound.heading') }}</p>
 

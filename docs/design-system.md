@@ -185,6 +185,18 @@ is visible from the first paint. `index.html` adds `html.ms-motion` before paint
 only when motion is allowed, and drops it again if the app never boots, so a
 reveal can never leave content hidden.
 
+### Word reveal
+
+Large headings reveal word by word: the hero H1 and every section heading
+(`[data-split]`). The heading is rebuilt as word spans by
+`src/composables/animations/splitText.js`, with the original whitespace kept
+as text nodes, so the words are in the HTML from the first paint, selection
+and copy return the sentence exactly, and a screen reader reads one continuous
+string. Words travel 12px, run 380ms, sit 24ms apart and ease out; no blur, no
+rotation. `will-change` is set for the length of the animation and cleared on
+completion. Only plain-text headings are split, and paragraphs are never split.
+With reduced motion the heading is not split at all.
+
 There is no pinning, no scroll-jacking and no parallax. The three rails
 (partners, testimonials, portfolio slider) use ScrollTrigger for their
 in-view gating, so the site has a single motion system.

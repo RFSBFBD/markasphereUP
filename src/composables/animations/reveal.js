@@ -20,6 +20,7 @@
  */
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
+import { splitWords } from '@/composables/animations/splitText'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -33,6 +34,10 @@ export const REVEAL = {
   heroTravel: 24,
   heroDuration: 0.6,
   heroStagger: 0.08,
+  /* Word reveal: 8-14px, 300-450ms, 20-30ms apart, ease-out. No blur, no rotate. */
+  wordTravel: 12,
+  wordDuration: 0.38,
+  wordStagger: 0.024,
   ease: 'power2.out',
   /** Reveal starts when the element's top reaches 92% of the viewport. */
   start: 'top 92%'
@@ -88,6 +93,36 @@ function revealChildren(parent, { travel = REVEAL.travelTight, duration = REVEAL
   )
 }
 
+/** One heading, word by word. Returns the words so a caller can time them. */
+function animateWords(words, vars = {}) {
+  if (!words.length) return null
+
+  // will-change is set for the length of the animation only.
+  words.forEach((word) => {
+    word.style.willChange = 'transform, opacity'
+  })
+
+  return gsap.fromTo(
+    words,
+    { y: vars.travel ?? REVEAL.wordTravel, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      duration: vars.duration ?? REVEAL.wordDuration,
+      stagger: vars.stagger ?? REVEAL.wordStagger,
+      ease: REVEAL.ease,
+      delay: vars.delay ?? 0,
+      overwrite: 'auto',
+      ...(vars.scrollTrigger ? { scrollTrigger: vars.scrollTrigger } : {}),
+      onComplete: () => {
+        words.forEach((word) => {
+          word.style.willChange = ''
+        })
+      }
+    }
+  )
+}
+
 /**
  * Start the reveal system for one page.
  * @param {Element} scope - container to scan; the page's <main> by default.
@@ -103,30 +138,91 @@ export function initReveals(scope) {
 
   // Motion allowed: hide, then reveal on scroll.
   media.add('(prefers-reduced-motion: no-preference)', () => {
+    /* Headings that reveal word by word. Splitting happens here, so with
+       reduced motion the heading is never touched at all. */
+    const wordsByHeading = new Map()
+    root.querySelectorAll('[data-split]').forEach((heading) => {
+      const words = splitWords(heading)
+      if (words.length) wordsByHeading.set(heading, words)
+    })
+
     root.querySelectorAll('.reveal').forEach((el) => {
       // A single element inside a staggered group is handled by the group.
       if (el.closest('.reveal--stagger')) return
+      // A block that holds a word-by-word heading is not faded as a block.
+      if (el.querySelector('[data-split]')) return
       revealElement(el)
     })
 
-    root.querySelectorAll('.reveal--stagger').forEach((group) => revealChildren(group))
-
-    const heroItems = Array.from(root.querySelectorAll('[data-hero-item]'))
-    if (heroItems.length) {
-      // One quiet entrance, not a timeline.
+    root.querySelectorAll('.reveal--stagger').forEach((group) => {
+      const children = Array.from(group.children).filter((child) => !child.querySelector('[data-split]'))
+      if (!children.length) return
       gsap.fromTo(
-        heroItems,
-        { y: REVEAL.heroTravel, opacity: 0 },
+        children,
+        { y: REVEAL.travelTight, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: REVEAL.heroDuration,
-          stagger: REVEAL.heroStagger,
+          duration: REVEAL.durationTight,
+          stagger: REVEAL.stagger,
           ease: REVEAL.ease,
-          delay: 0.05,
-          overwrite: 'auto'
+          overwrite: 'auto',
+          scrollTrigger: { trigger: group, start: REVEAL.start, once: true }
         }
       )
+    })
+
+    /* Section headings: words arrive as they reach the viewport. */
+    wordsByHeading.forEach((words, heading) => {
+      if (heading.hasAttribute('data-hero-item')) return
+      animateWords(words, {
+        scrollTrigger: { trigger: heading, start: REVEAL.start, once: true }
+      })
+    })
+
+    /* Hero: one quiet entrance. The title arrives word by word, the rest as
+       blocks, on the same timeline so the order reads naturally. */
+    const heroItems = Array.from(root.querySelectorAll('[data-hero-item]'))
+    if (heroItems.length) {
+      const timeline = gsap.timeline({ delay: 0.05 })
+      let at = 0
+
+      heroItems.forEach((item) => {
+        const words = wordsByHeading.get(item)
+        if (words && words.length) {
+          // Added straight to the timeline: a paused tween would never play.
+          words.forEach((word) => {
+            word.style.willChange = 'transform, opacity'
+          })
+          timeline.fromTo(
+            words,
+            { y: REVEAL.wordTravel, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: REVEAL.wordDuration,
+              stagger: REVEAL.wordStagger,
+              ease: REVEAL.ease,
+              onComplete: () => {
+                words.forEach((word) => {
+                  word.style.willChange = ''
+                })
+              }
+            },
+            at
+          )
+          at += Math.min(REVEAL.wordDuration + words.length * REVEAL.wordStagger, 0.5) * 0.6
+          return
+        }
+
+        timeline.fromTo(
+          item,
+          { y: REVEAL.heroTravel, opacity: 0 },
+          { y: 0, opacity: 1, duration: REVEAL.heroDuration, ease: REVEAL.ease },
+          at
+        )
+        at += 0.18
+      })
     }
   })
 

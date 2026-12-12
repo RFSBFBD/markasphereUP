@@ -3,6 +3,7 @@
     <h2
       class="ms-h2 section-heading__title"
       :class="{ 'ms-h2--kufi': kufi, 'ms-h2--on-dark': onDark }"
+      data-split
     >
       {{ title }}
     </h2>
