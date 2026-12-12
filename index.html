@@ -66,9 +66,118 @@
     <!-- Preconnect to Cloudinary CDN for image optimization -->
     <link rel="preconnect" href="https://res.cloudinary.com" />
     <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+    <!--
+      Boot guard styles. Inline on purpose: they must work even if the main
+      stylesheet never loads, which is one of the cases this guard exists for.
+    -->
+    <style>
+      #ms-boot {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 24px;
+        background: #f5f6f7;
+        color: #111827;
+        font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
+        text-align: center;
+      }
+      #ms-boot .ms-boot__title { margin: 0; font-size: 18px; font-weight: 600; }
+      #ms-boot .ms-boot__hint { margin: 0; font-size: 14px; color: rgba(28, 30, 34, 0.72); max-width: 46ch; line-height: 1.7; }
+      #ms-boot .ms-boot__error {
+        margin: 8px 0 0; padding: 12px 14px; max-width: 80ch; overflow-x: auto;
+        background: #ffffff; border: 1px solid #d6d9df; border-radius: 14px;
+        font-family: ui-monospace, Consolas, monospace; font-size: 12px;
+        direction: ltr; text-align: left; white-space: pre-wrap; word-break: break-word;
+      }
+      #ms-boot.is-error .ms-boot__title { color: #b42318; }
+      .ms-error-banner {
+        position: fixed; inset-inline: 12px; bottom: 12px; z-index: 9999;
+        padding: 12px 14px; border-radius: 14px;
+        background: #ffffff; border: 1px solid #d6d9df;
+        box-shadow: 0 12px 40px rgba(17, 24, 39, 0.08);
+        color: #111827; font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
+        font-size: 13px; line-height: 1.6; direction: rtl; text-align: start;
+      }
+      .ms-error-banner code { display: block; margin-top: 6px; direction: ltr; text-align: left; font-size: 12px; color: #b42318; word-break: break-word; }
+    </style>
+
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <!-- Replaced by Vue on mount. Kept in the markup so a failed boot is visible. -->
+      <div id="ms-boot" role="status" aria-live="polite">
+        <p class="ms-boot__title">بنجهّز الصفحة…</p>
+        <p class="ms-boot__hint">لو الشاشة دي فضلت أكتر من ١٠ ثواني، يبقى فيه خطأ منع التطبيق من التشغيل وهيظهر هنا.</p>
+        <pre class="ms-boot__error" hidden></pre>
+      </div>
+    </div>
+    <!--
+      Boot guard. If the app never mounts, this panel is what the visitor sees
+      instead of a white page, and it prints the error that stopped it. Once Vue
+      mounts it replaces #app's content, so the panel disappears by itself.
+      Errors that happen after mounting are shown in a small banner.
+    -->
+    <script>
+      (function () {
+        var boot = document.getElementById('ms-boot')
+        var title = boot && boot.querySelector('.ms-boot__title')
+        var hint = boot && boot.querySelector('.ms-boot__hint')
+        var errorBox = boot && boot.querySelector('.ms-boot__error')
+        var lastMessage = ''
+
+        function show(message) {
+          var text = String(message || 'خطأ غير معروف').slice(0, 600)
+          if (text === lastMessage) return
+          lastMessage = text
+          var panel = document.getElementById('ms-boot')
+          if (panel) {
+            panel.classList.add('is-error')
+            if (title) title.textContent = 'التطبيق ما اشتغلش'
+            if (errorBox) { errorBox.hidden = false; errorBox.textContent = text }
+            return
+          }
+          // Mounted, then broke: a banner at the bottom, never a silent failure.
+          var banner = document.querySelector('.ms-error-banner')
+          if (!banner) {
+            banner = document.createElement('div')
+            banner.className = 'ms-error-banner'
+            banner.setAttribute('role', 'alert')
+            var line = document.createElement('div')
+            line.textContent = 'حصل خطأ في الصفحة. التفاصيل تحت، وهي مفيدة لو بعتّها للمطوّر.'
+            banner.appendChild(line)
+            banner.appendChild(document.createElement('code'))
+            document.body.appendChild(banner)
+          }
+          banner.querySelector('code').textContent = text
+        }
+
+        window.addEventListener('error', function (event) {
+          var message = (event && event.message) || (event && event.error && event.error.message)
+          if (message) show(message)
+        })
+        window.addEventListener('unhandledrejection', function (event) {
+          var reason = event && event.reason
+          show((reason && (reason.message || reason)) || 'unhandled rejection')
+        })
+
+        // No module script means nothing will ever mount; say so plainly.
+        setTimeout(function () {
+          var panel = document.getElementById('ms-boot')
+          if (panel && !lastMessage) {
+            // Commands stay on their own line, in Latin order, so RTL does not
+            // scramble them into something that reads wrong.
+            if (title) title.textContent = 'التطبيق ما اشتغلش'
+            if (hint) hint.textContent = 'شغّل الأوامر دي جوه فولدر المشروع، وبعدين افتح الرابط اللي هيطلع في الترمينال:'
+            if (errorBox) { errorBox.hidden = false; errorBox.textContent = 'npm install\nnpm run dev' }
+            panel.classList.add('is-error')
+            lastMessage = 'timeout'
+          }
+        }, 10000)
+      })()
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
