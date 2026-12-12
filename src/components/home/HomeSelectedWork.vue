@@ -25,6 +25,17 @@
         </template>
       </SectionHeading>
 
+      <div class="work__plate reveal" aria-hidden="true">
+        <img
+          :src="plate"
+          alt=""
+          width="1600"
+          height="420"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
       <ul class="work__list reveal--stagger">
         <li
           v-for="(item, i) in items"
@@ -75,6 +86,9 @@ const { t } = useI18n()
 const items = useHomeList('home.work.items')
 
 const pad = (i) => String(i + 1).padStart(2, '0')
+
+/** The section's plate: the structure composition, drawn from the tokens. */
+const plate = `${import.meta.env.BASE_URL}visuals/work-structure.svg`
 </script>
 
 <style scoped>
@@ -85,6 +99,29 @@ const pad = (i) => String(i + 1).padStart(2, '0')
 .work__arrow {
   flex: none;
   transition: transform var(--ms-dur-hover) var(--ms-ease);
+}
+
+/* The section plate: one hairline composition that frames the list. */
+.work__plate {
+  margin-bottom: var(--ms-space-6);
+  /* The plate keeps the composition's own 16:3 ratio, so it is never cropped. */
+  aspect-ratio: 16 / 3;
+  overflow: hidden;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius-card);
+  background: var(--ms-ivory);
+}
+
+.work__plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .work__plate {
+    aspect-ratio: 5 / 2;
+  }
 }
 
 [dir='rtl'] .work__arrow {

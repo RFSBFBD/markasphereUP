@@ -163,3 +163,43 @@ motion, editorial layouts.
 
 Only two gradients exist: the executive hero gradient on the hero, and the editorial
 white→ivory gradient token, which the homepage does not use.
+
+---
+
+## 7. Motion
+
+One controller, `src/composables/animations/reveal.js`, drives every reveal on
+the public site, so the rhythm cannot drift between sections. Components carry
+a class and nothing else:
+
+| Hook | Meaning |
+| --- | --- |
+| `.reveal` | arrives once when it reaches the viewport |
+| `.reveal--stagger` | its direct children arrive in sequence |
+| `[data-hero-item]` | hero entrance, once on load, never on scroll |
+
+Values: 20px travel (12px inside staggered groups), 420–520ms, `power2.out`,
+60ms stagger, start at 92% of the viewport. `gsap.matchMedia()` gates the whole
+thing; under `prefers-reduced-motion: reduce` nothing animates and the content
+is visible from the first paint. `index.html` adds `html.ms-motion` before paint
+only when motion is allowed, and drops it again if the app never boots, so a
+reveal can never leave content hidden.
+
+There is no pinning, no scroll-jacking and no parallax. The three rails
+(partners, testimonials, portfolio slider) use ScrollTrigger for their
+in-view gating, so the site has a single motion system.
+
+`MOTION` in `src/composables/animations/motion.config.js` carries the same
+bands for the older pages that still call the helpers directly.
+
+## 8. Visual compositions
+
+Seven abstract compositions live in `public/visuals/` and are generated from
+`src/styles/tokens/_colors.scss` by `scripts/generate-visuals.mjs`
+(`npm run visuals`): the hero orbit, four service marks (identity, profile,
+web, mobile), the work plate and the insights plate. 7.9 KB in total.
+
+They are drawings, not photographs: no stock imagery, and nothing that could be
+mistaken for a real project. Each composition carries one idea and uses only
+the guide's palette plus hairlines. The two plates keep the artwork's own 16:3
+ratio so they are never cropped.

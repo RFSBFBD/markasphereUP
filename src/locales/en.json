@@ -255,5 +255,15 @@
       "Website Design & Development",
       "Mobile App Design & Development"
     ]
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page unavailable",
+    "heading": "This link seems to lead to a page that does not exist",
+    "text": "Return to the homepage to browse the services, the work and the articles.",
+    "cta": "Back to the homepage",
+    "backLabel": "Or browse",
+    "seoTitle": "Page unavailable | MarkaSphere",
+    "seoDescription": "Return to the homepage to browse the services, the work and the articles."
   }
 }

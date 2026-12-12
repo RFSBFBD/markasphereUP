@@ -1,16 +1,18 @@
 export const MOTION = {
-  hero: 1.1,
-  card: 0.8,
-  button: 0.35,
-  hover: 0.3,
-  section: 0.9,
-  fast: 0.35,
-  normal: 0.8,
-  slow: 1.1,
-  stagger: 0.14,
-  staggerTight: 0.12,
-  staggerWide: 0.18,
-  yDistance: 50,
+  /* Durations sit inside the identity guide's band (300–700ms). */
+  hero: 0.6,
+  card: 0.5,
+  button: 0.34,
+  hover: 0.2,
+  section: 0.55,
+  fast: 0.34,
+  normal: 0.5,
+  slow: 0.6,
+  stagger: 0.06,
+  staggerTight: 0.04,
+  staggerWide: 0.08,
+  /* Travel sits inside the guide's band (12–24px). */
+  yDistance: 20,
   ease: {
     primary: 'power2.out',
     strong: 'power3.out',
@@ -28,4 +30,6 @@ export const isMobile = () => window.innerWidth <= DEVICE.mobile
 export const isTablet = () => window.innerWidth <= DEVICE.tablet
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 export const isTouch = () => 'ontouchstart' in window
-export const mobileScale = (val) => isMobile() ? val * 0.5 : isTablet() ? val * 0.7 : val
+/* Small screens keep most of the travel: below ~15px a reveal stops reading
+   as movement and just looks like a flicker. */
+export const mobileScale = (val) => (isMobile() ? val * 0.75 : isTablet() ? val * 0.85 : val)

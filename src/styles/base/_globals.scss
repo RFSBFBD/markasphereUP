@@ -113,49 +113,26 @@ summary:focus-visible {
 }
 
 /* =========================
-   Scroll reveal
-   Guide: calm, slow, ease-out. No parallax, no fast motion.
+   Scroll reveal — the gate
+   The movement itself belongs to GSAP
+   (src/composables/animations/reveal.js). These rules only stop a reveal
+   from flashing in before the controller runs, and they exist only while
+   `html.ms-motion` is on the document. index.html adds that class before
+   first paint when the visitor accepts motion, and drops it again if the
+   app never boots, so the content can never stay hidden.
    ========================= */
 
-.reveal {
+html.ms-motion .reveal,
+html.ms-motion [data-hero-item],
+html.ms-motion .reveal--stagger > * {
   opacity: 0;
-  transform: translateY(var(--ms-reveal-shift));
-  transition: opacity var(--ms-dur-reveal) var(--ms-ease),
-    transform var(--ms-dur-reveal) var(--ms-ease);
-  will-change: opacity, transform;
 }
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Children arrive in sequence — the rhythm of the page. */
-.reveal--stagger > * {
-  opacity: 0;
-  transform: translateY(calc(var(--ms-reveal-shift) * 0.7));
-  transition: opacity var(--ms-dur-reveal) var(--ms-ease),
-    transform var(--ms-dur-reveal) var(--ms-ease);
-}
-
-.reveal--stagger.is-visible > * {
-  opacity: 1;
-  transform: none;
-}
-
-.reveal--stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
-.reveal--stagger.is-visible > *:nth-child(2) { transition-delay: var(--ms-reveal-stagger); }
-.reveal--stagger.is-visible > *:nth-child(3) { transition-delay: calc(var(--ms-reveal-stagger) * 2); }
-.reveal--stagger.is-visible > *:nth-child(4) { transition-delay: calc(var(--ms-reveal-stagger) * 3); }
-.reveal--stagger.is-visible > *:nth-child(5) { transition-delay: calc(var(--ms-reveal-stagger) * 4); }
-.reveal--stagger.is-visible > *:nth-child(6) { transition-delay: calc(var(--ms-reveal-stagger) * 5); }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal--stagger > * {
+  html.ms-motion .reveal,
+  html.ms-motion [data-hero-item],
+  html.ms-motion .reveal--stagger > * {
     opacity: 1;
-    transform: none;
-    transition: none;
   }
 }
 

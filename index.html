@@ -13,6 +13,24 @@
         } catch (e) {}
       })();
     </script>
+    <!--
+      Motion gate: reveals only start hidden when the visitor accepts motion.
+      If the app never boots, the class is dropped after four seconds and the
+      content shows itself. `prefers-reduced-motion` never adds it at all.
+    -->
+    <script>
+      (function () {
+        try {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var root = document.documentElement;
+          root.classList.add('ms-motion');
+          setTimeout(function () {
+            if (!window.__msMotionReady) root.classList.remove('ms-motion');
+          }, 4000);
+        } catch (e) {}
+      })();
+    </script>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta Tags -->

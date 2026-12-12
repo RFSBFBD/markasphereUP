@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "npx vite build",
     "preview": "npx vite preview",
-    "build:prod": "npm ci && npm run build"
+    "build:prod": "npm ci && npm run build",
+    "visuals": "node scripts/generate-visuals.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.1",

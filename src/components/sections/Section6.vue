@@ -36,6 +36,7 @@ import { testimonials as testimonialsFallback } from '@/data/site/testimonials'
 import { useScrollReveal } from '@/composables/animations/useMotionSystem'
 import { useHoverSystem } from '@/composables/animations/useHoverSystem'
 import gsap from 'gsap'
+import ScrollTrigger from 'gsap/ScrollTrigger'
 import '@/styles/sections/testimonials.css'
 
 const { t, locale } = useI18n()
@@ -71,7 +72,7 @@ function startMarquee() {
   let x = 0
   let paused = false
   let inView = true
-  let observer = null
+  let visibilityTrigger = null
   const speed = 0.55 // px per frame — very slow, luxurious
 
   function onEnter() { paused = true }
@@ -82,12 +83,14 @@ function startMarquee() {
   viewport.addEventListener('focusin', onEnter)
   viewport.addEventListener('focusout', onLeave)
 
-  if ('IntersectionObserver' in window) {
-    observer = new IntersectionObserver((entries) => {
-      inView = entries.some((e) => e.isIntersecting)
-    }, { rootMargin: '120px 0px' })
-    observer.observe(viewport)
-  }
+  // ScrollTrigger, not IntersectionObserver: one motion system for the site.
+  visibilityTrigger = ScrollTrigger.create({
+    trigger: viewport,
+    start: 'top bottom+=120',
+    end: 'bottom top-=120',
+    onToggle: (self) => { inView = self.isActive }
+  })
+  inView = visibilityTrigger.isActive
 
   requestAnimationFrame(() => {
     const halfWidth = track.scrollWidth / 2
@@ -105,7 +108,7 @@ function startMarquee() {
 
     cleanup = () => {
       gsap.ticker.remove(update)
-      if (observer) observer.disconnect()
+      if (visibilityTrigger) visibilityTrigger.kill()
       viewport.removeEventListener('mouseenter', onEnter)
       viewport.removeEventListener('mouseleave', onLeave)
       viewport.removeEventListener('focusin', onEnter)

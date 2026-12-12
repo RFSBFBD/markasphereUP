@@ -7,26 +7,40 @@
         <li v-for="(item, i) in items" :key="i">
           <BaseCard class="services__card" hoverable tag="article">
             <RouterLink class="services__link" to="/services">
-              <span class="ms-index">{{ pad(i) }}</span>
-              <span class="ms-h3 services__title">{{ item.title }}</span>
-              <span class="services__cta">
-                <span>{{ t('home.services.cardCta') }}</span>
-                <svg
-                  class="services__arrow"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
+              <span class="services__visual">
+                <img
+                  :src="visual(i)"
+                  alt=""
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
                   aria-hidden="true"
-                >
-                  <path
-                    d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"
-                    stroke="currentColor"
-                    stroke-width="1.4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
+                />
+              </span>
+
+              <span class="services__body">
+                <span class="ms-index">{{ pad(i) }}</span>
+                <span class="ms-h3 services__title">{{ item.title }}</span>
+                <span class="services__cta">
+                  <span>{{ t('home.services.cardCta') }}</span>
+                  <svg
+                    class="services__arrow"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
               </span>
             </RouterLink>
           </BaseCard>
@@ -66,6 +80,14 @@ const { t } = useI18n()
 const items = useHomeList('home.services.items')
 
 const pad = (i) => String(i + 1).padStart(2, '0')
+
+/**
+ * One composition per service, in the order the content file lists them:
+ * identity, company profiles, web, mobile. Abstract marks — never a
+ * photograph, never a stand-in for a real project.
+ */
+const VISUALS = ['svc-identity', 'svc-profile', 'svc-web', 'svc-mobile']
+const visual = (i) => `${import.meta.env.BASE_URL}visuals/${VISUALS[i % VISUALS.length]}.svg`
 </script>
 
 <style scoped>
@@ -89,14 +111,13 @@ const pad = (i) => String(i + 1).padStart(2, '0')
 
 .services__card {
   width: 100%;
+  overflow: hidden;
 }
 
 .services__link {
   display: flex;
   flex-direction: column;
-  gap: var(--ms-space-2);
   height: 100%;
-  padding: var(--ms-card-pad);
   color: inherit;
 }
 
@@ -106,8 +127,37 @@ const pad = (i) => String(i + 1).padStart(2, '0')
   border-radius: var(--ms-radius-card);
 }
 
+.services__visual {
+  display: block;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  background: var(--ms-ivory);
+  border-bottom: 1px solid var(--ms-border);
+}
+
+.services__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--ms-dur-state) var(--ms-ease);
+}
+
+.services__link:hover .services__visual img,
+.services__link:focus-visible .services__visual img {
+  transform: scale(1.02);
+}
+
+.services__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ms-space-2);
+  flex: 1;
+  padding: var(--ms-card-pad);
+}
+
 .services__title {
   display: block;
+  text-wrap: balance;
 }
 
 .services__cta {

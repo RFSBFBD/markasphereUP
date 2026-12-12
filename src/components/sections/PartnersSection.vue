@@ -60,6 +60,7 @@ import { useScrollReveal } from '@/composables/animations/useMotionSystem'
 import { MOTION } from '@/composables/animations/motion.config'
 import { getSliderSpeed } from '@/composables/services/slider.config'
 import gsap from 'gsap'
+import ScrollTrigger from 'gsap/ScrollTrigger'
 import '@/styles/sections/partners.css'
 
 const { t } = useI18n()
@@ -118,7 +119,7 @@ function startRow(trackEl, viewportEl, direction) {
   let x = direction === 'rtl' ? -(trackEl.scrollWidth / 2) : 0
   let paused = false
   let inView = true
-  let observer = null
+  let visibilityTrigger = null
   const speed = getSliderSpeed('partners') * 0.5 // very slow, luxurious
 
   const onEnter = () => { paused = true }
@@ -128,12 +129,14 @@ function startRow(trackEl, viewportEl, direction) {
   viewportEl.addEventListener('focusin', onEnter)
   viewportEl.addEventListener('focusout', onLeave)
 
-  if ('IntersectionObserver' in window) {
-    observer = new IntersectionObserver((entries) => {
-      inView = entries.some((e) => e.isIntersecting)
-    }, { rootMargin: '120px 0px' })
-    observer.observe(viewportEl)
-  }
+  // ScrollTrigger, not IntersectionObserver: one motion system for the site.
+  visibilityTrigger = ScrollTrigger.create({
+    trigger: viewportEl,
+    start: 'top bottom+=120',
+    end: 'bottom top-=120',
+    onToggle: (self) => { inView = self.isActive }
+  })
+  inView = visibilityTrigger.isActive
 
   requestAnimationFrame(() => {
     const halfWidth = trackEl.scrollWidth / 2
@@ -155,7 +158,7 @@ function startRow(trackEl, viewportEl, direction) {
     gsap.ticker.add(update)
     cleanups.push(() => {
       gsap.ticker.remove(update)
-      if (observer) observer.disconnect()
+      if (visibilityTrigger) visibilityTrigger.kill()
       viewportEl.removeEventListener('mouseenter', onEnter)
       viewportEl.removeEventListener('mouseleave', onLeave)
       viewportEl.removeEventListener('focusin', onEnter)

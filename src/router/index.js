@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import HomeView from '@/views/HomeView.vue'
 import { registerDashboardRoutes } from '@/dashboard/router'
+import { beginRouteLoad, endRouteLoad } from '@/composables/utils/routeLoader'
 
 const routes = [
   {
@@ -166,7 +167,9 @@ const routes = [
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/views/NotFoundView.vue'),
-    meta: { title: 'MarkaSphere | الصفحة غير موجودة', description: 'الصفحة التي تبحث عنها غير موجودة. تصفح باقي أقسام موقع MarkaSphere.' }
+    // The page itself sets the localised title and description once it knows
+    // the language; this is the Arabic fallback the router applies first.
+    meta: { title: 'الصفحة غير متاحة | ماركاسفير', description: 'عد إلى الرئيسية لاستعراض الخدمات والأعمال والمقالات.' }
   }
 ]
 
@@ -179,6 +182,25 @@ const router = createRouter({
 })
 
 registerDashboardRoutes(router)
+
+/**
+ * Route loading beat.
+ * Skipped on the very first navigation (nothing is being replaced yet) and
+ * inside the dashboard, where pages are short and navigation is constant.
+ */
+let isFirstNavigation = true
+
+router.beforeEach((to, from) => {
+  if (isFirstNavigation) return
+  if (to.path === from.path) return
+  if (to.path.startsWith('/dashboard') || from.path.startsWith('/dashboard')) return
+  beginRouteLoad()
+})
+
+router.afterEach(() => {
+  isFirstNavigation = false
+  endRouteLoad()
+})
 
 router.beforeEach(async (to) => {
   if (to.meta?.title) {
