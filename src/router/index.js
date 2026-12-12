@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import { registerDashboardRoutes } from '@/dashboard/router'
 import { beginRouteLoad, endRouteLoad } from '@/composables/utils/routeLoader'
+import { useAuthStore } from '@/dashboard/stores/authStore'
 
 const routes = [
   {
@@ -200,6 +201,41 @@ router.beforeEach((to, from) => {
 router.afterEach(() => {
   isFirstNavigation = false
   endRouteLoad()
+})
+
+/**
+ * Dashboard guard.
+ *
+ * `/dashboard` used to render for anyone: the page was public and only the
+ * database stopped a stranger, and the database treated every signed-up
+ * account as an admin. This gate runs before the dashboard shell is created,
+ * so nothing is fetched and nothing is shown until the session is confirmed
+ * AND the database says the account is an admin.
+ *
+ * It fails closed: if `is_admin()` cannot be reached, the answer is "not an
+ * admin".
+ */
+router.beforeEach(async (to) => {
+  const needsAuth = to.path.startsWith('/dashboard')
+  const isLogin = to.name === 'login'
+  if (!needsAuth && !isLogin) return
+
+  const auth = useAuthStore()
+  await auth.init()
+
+  if (!auth.isAuthenticated) {
+    if (isLogin) return
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+
+  const isAdmin = await auth.checkAdmin()
+  if (!isAdmin) {
+    await auth.logout()
+    if (isLogin) return
+    return { name: 'login', query: { denied: '1' } }
+  }
+
+  if (isLogin) return { name: 'dashboard-home' }
 })
 
 router.beforeEach(async (to) => {
