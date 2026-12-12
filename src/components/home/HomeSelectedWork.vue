@@ -51,7 +51,7 @@
 
           <p class="work__text">{{ item.text }}</p>
 
-          <RouterLink class="work__cta" to="/portfolio">
+          <RouterLink class="work__cta" :to="item.to || '/portfolio'">
             <span>{{ t('home.work.cardCta') }}</span>
             <svg
               class="work__arrow"
@@ -80,10 +80,10 @@
 import { useI18n } from 'vue-i18n'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import SectionHeading from '@/components/base/SectionHeading.vue'
-import { useHomeList } from '@/composables/home/useHomeList'
+import { useHomeWork } from '@/composables/home/useHomeFeed'
 
 const { t } = useI18n()
-const items = useHomeList('home.work.items')
+const items = useHomeWork()
 
 const pad = (i) => String(i + 1).padStart(2, '0')
 

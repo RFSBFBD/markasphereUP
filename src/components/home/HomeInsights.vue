@@ -6,7 +6,7 @@
       <ul class="insights__grid reveal--stagger">
         <li v-for="(item, i) in items" :key="i">
           <BaseCard class="insights__card" hoverable tag="article">
-            <RouterLink class="insights__link" to="/blog">
+            <RouterLink class="insights__link" :to="item.to || '/blog'">
               <span class="insights__visual">
                 <img
                   :src="visual(i)"
@@ -54,10 +54,10 @@
 import { useI18n } from 'vue-i18n'
 import BaseCard from '@/components/base/BaseCard.vue'
 import SectionHeading from '@/components/base/SectionHeading.vue'
-import { useHomeList } from '@/composables/home/useHomeList'
+import { useHomeArticles } from '@/composables/home/useHomeFeed'
 
 const { t } = useI18n()
-const items = useHomeList('home.insights.items')
+const items = useHomeArticles()
 
 /**
  * One composition per article, in the order the content file lists them:

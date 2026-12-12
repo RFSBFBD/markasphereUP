@@ -5,7 +5,6 @@
 ```
 markasphare/
 ├── src/               # Frontend (Vue 3 + Vite) — live website
-├── dashboard/         # Dashboard (Vue 3 + Vite) — admin panel (standalone)
 ├── shared/            # Shared types, constants, helpers (future)
 ├── docs/              # Architecture documentation
 ├── public/            # Static assets (favicon)
@@ -55,19 +54,17 @@ src/
 └── i18n.js
 ```
 
-## Dashboard (`dashboard/`)
+## Dashboard (`src/dashboard/`)
 
-Standalone Vue 3 + Vite application for the admin panel.
+The admin panel is a part of the same application, not a second build. It lives
+under `src/dashboard/` and is served at `/dashboard` with its login at `/login`.
 
-- **Independent** — separate `package.json`, `vite.config.js`, `index.html`
-- Runs on port 5174 (dev) and `/dashboard/` base path (production)
-- Shares **no code** with the frontend at build time
-- Will consume `shared/` modules in the future
-
-### Future connection points
-- Supabase client (via `shared/services/`)
-- Shared types and constants (via `shared/types/`, `shared/constants/`)
-- Reusable validators (via `shared/validators/`)
+- Same Vue app, same router, same Supabase client as the public site
+- Reached only through the router guard, which asks the database `is_admin()`
+  before the dashboard shell is created (`docs/security-hardening.md`)
+- Modules: projects, posts, team, media library, inbox, settings
+- The old standalone `dashboard/` app was removed: nothing built or served it,
+  and a second copy of the admin panel is a second place to leave a door open
 
 ## Shared (`shared/`)
 
@@ -83,7 +80,7 @@ Future home for cross-project sharing:
 
 ## Key architectural decisions
 
-1. **Frontend and Dashboard are separate builds** — avoids coupling, allows independent deployment.
+1. **One build** — the public site and the dashboard ship together, so a change to the design tokens or the guard can never leave one of them behind.
 2. **No Laravel** — Laravel backend was fully removed. The frontend had zero runtime dependency on it. Supabase will serve as the backend in the next phase.
 3. **Interaction isolation** — Desktop and touch pointer events are split in `PortfolioSlider.js` using `(pointer: coarse)` media query.
 4. **Performance-sensitive animations** — GSAP handles all animations; `will-change: transform` and composited-only properties are used throughout.
