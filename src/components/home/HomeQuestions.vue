@@ -1,5 +1,5 @@
 <template>
-  <section class="questions ms-section">
+  <section id="questions" class="questions ms-section">
     <div class="container questions__grid reveal">
       <h2 class="ms-h2 questions__title">{{ t('home.questions.title') }}</h2>
 

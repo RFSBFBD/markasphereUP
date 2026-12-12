@@ -96,9 +96,10 @@ html[dir='ltr'] .hero__title {
 
 .hero__foot {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: flex-start;
   gap: var(--ms-space-6);
+  flex-wrap: wrap;
   border-top: 1px solid var(--ms-border-on-dark);
   padding-top: var(--ms-space-5);
 }
@@ -108,7 +109,7 @@ html[dir='ltr'] .hero__title {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--ms-text-on-dark-muted);
-  max-width: 52ch;
+  max-width: 46ch;
 }
 
 html[dir='ltr'] .hero__intro {

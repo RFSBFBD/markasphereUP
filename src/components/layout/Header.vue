@@ -8,7 +8,7 @@ import { useWhatsApp } from '@/composables/services/useWhatsApp'
 import { useHeader } from '@/composables/utils/useHeader'
 import '@/styles/layout/header.css'
 
-const { t, locale } = useI18n()
+const { t, tm, locale } = useI18n()
 const { buttonHover } = useHoverSystem()
 const { buildLink } = useWhatsApp()
 const { entrance, isScrolled } = useHeader()
@@ -22,7 +22,7 @@ const ctaBtn = ref(null)
 const navigation = computed(() => [
   { label: t('nav.home'), path: '/' },
   { label: t('nav.about'), path: '/about' },
-  { label: t('nav.services'), path: '/services' },
+  { label: t('nav.services'), path: '/services', children: tm('servicesMenu.items') },
   { label: t('nav.portfolio'), path: '/portfolio' },
   { label: t('nav.blog'), path: '/blog' },
   { label: t('nav.contact'), path: '/contact' }
@@ -69,26 +69,39 @@ onMounted(() => {
       </RouterLink>
 
       <nav class="header__nav" aria-label="Main navigation">
-        <RouterLink
+        <div
           v-for="item in navigation"
           :key="item.path"
-          :to="item.path"
-          class="header__link"
+          class="header__item"
+          :class="{ 'header__item--has-menu': item.children }"
         >
-          {{ item.label }}
-        </RouterLink>
+          <RouterLink :to="item.path" class="header__link">
+            {{ item.label }}
+          </RouterLink>
+
+          <div v-if="item.children" class="header__dropdown">
+            <RouterLink
+              v-for="child in item.children"
+              :key="child"
+              to="/services"
+              class="header__dropdown-link"
+            >
+              {{ child }}
+            </RouterLink>
+          </div>
+        </div>
       </nav>
 
       <div class="header__actions">
         <button class="header__lang" @click="toggleLocale" :aria-label="locale === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'">
           {{ locale === 'ar' ? 'EN' : 'ع' }}
         </button>
-        <a :href="whatsappLink" target="_blank" rel="noopener" class="header__cta" ref="ctaBtn">
+        <RouterLink to="/contact" class="header__cta" ref="ctaBtn">
           {{ t('header.startProject') }}
-        </a>
+        </RouterLink>
       </div>
 
-      <button class="header__burger" @click="toggleMobile" :aria-label="isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'" :aria-expanded="isMobileOpen">
+      <button class="header__burger" @click="toggleMobile" :aria-label="isMobileOpen ? t('header.menuClose') : t('header.menuOpen')" :aria-expanded="isMobileOpen">
         <span :class="{ open: isMobileOpen }"></span>
       </button>
     </div>
