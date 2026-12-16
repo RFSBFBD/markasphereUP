@@ -5,7 +5,7 @@
   right: 0;
   z-index: 300;
   width: 100%;
-  background: rgba(10, 10, 12, 0.72);
+  background: rgba(17, 24, 39, 0.72);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -17,8 +17,8 @@
 }
 
 .header--scrolled {
-  background: rgba(10, 10, 12, 0.88);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  background: rgba(17, 24, 39, 0.9);
+  box-shadow: 0 8px 30px rgba(17, 24, 39, 0.18);
   border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -188,4 +188,70 @@
   .header__nav { display: none; }
   .header__actions { display: none; }
   .header__burger { display: block; }
+}
+
+/* ---------- Nav items + services dropdown ---------- */
+
+.header__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.header__dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  inset-inline-start: 0;
+  min-width: 260px;
+  padding: var(--ms-space-2);
+  border-radius: var(--ms-radius-btn);
+  background: var(--ms-midnight);
+  border: 1px solid var(--ms-border-on-dark);
+  box-shadow: var(--ms-shadow-depth);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity var(--ms-dur-hover) var(--ms-ease),
+    transform var(--ms-dur-hover) var(--ms-ease),
+    visibility var(--ms-dur-hover) var(--ms-ease);
+}
+
+.header__item--has-menu:hover .header__dropdown,
+.header__item--has-menu:focus-within .header__dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.header__dropdown-link {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-family: var(--font-ar-body);
+  font-size: var(--fs-small);
+  font-weight: var(--weight-regular);
+  color: var(--ms-text-on-dark-muted);
+  white-space: nowrap;
+  transition: background-color var(--ms-dur-hover) var(--ms-ease),
+    color var(--ms-dur-hover) var(--ms-ease);
+}
+
+[dir='ltr'] .header__dropdown-link {
+  font-family: var(--font-en);
+}
+
+.header__dropdown-link:hover,
+.header__dropdown-link:focus-visible {
+  background: rgba(245, 246, 247, 0.08);
+  color: var(--ms-text-on-dark);
+  outline: none;
+}
+
+@media (max-width: 1024px) {
+  .header__dropdown {
+    display: none;
+  }
 }

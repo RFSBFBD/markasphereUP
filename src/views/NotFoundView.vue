@@ -1,121 +1,182 @@
 <template>
-  <div class="not-found">
-    <div class="not-found__content">
-      <span ref="code" class="not-found__code">404</span>
-      <h1 ref="title" class="not-found__title">الصفحة غير موجودة</h1>
-      <p ref="desc" class="not-found__desc">
-        عذراً، الصفحة التي تبحث عنها غير موجودة أو تم نقلها.
-      </p>
-      <RouterLink ref="btn" to="/" class="not-found__btn">
-        العودة للرئيسية
-      </RouterLink>
+  <section class="not-found">
+    <div class="container not-found__inner">
+      <div class="not-found__body reveal--stagger">
+        <p class="ms-eyebrow">
+          <span class="ms-eyebrow__dot" aria-hidden="true"></span>
+          {{ t('notFound.code') }}
+        </p>
+
+        <h1 class="not-found__title" data-split>{{ t('notFound.title') }}</h1>
+
+        <p class="not-found__heading">{{ t('notFound.heading') }}</p>
+
+        <p class="not-found__text">{{ t('notFound.text') }}</p>
+
+        <div class="not-found__actions">
+          <BaseButton variant="primary" to="/">{{ t('notFound.cta') }}</BaseButton>
+        </div>
+
+        <div class="not-found__links">
+          <span class="not-found__links-label">{{ t('notFound.backLabel') }}</span>
+          <RouterLink class="ms-link" to="/portfolio">{{ t('nav.portfolio') }}</RouterLink>
+          <RouterLink class="ms-link" to="/services">{{ t('nav.services') }}</RouterLink>
+          <RouterLink class="ms-link" to="/contact">{{ t('nav.contact') }}</RouterLink>
+        </div>
+      </div>
+
+      <div class="not-found__plate reveal" aria-hidden="true">
+        <img :src="orbit" alt="" width="1600" height="900" decoding="async" />
+      </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { onMounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
-import gsap from 'gsap'
-import { useStagger } from '@/composables/animations/useMotionSystem'
-import { MOTION } from '@/composables/animations/motion.config'
+import BaseButton from '@/components/base/BaseButton.vue'
 
-const code = ref(null)
-const title = ref(null)
-const desc = ref(null)
-const btn = ref(null)
+const { t, locale } = useI18n()
 
-const { stagger } = useStagger()
+/** The same orbit composition the hero uses: no second visual language. */
+const orbit = `${import.meta.env.BASE_URL}visuals/hero-orbit.svg`
 
-let ctx = null
+/**
+ * The router sets the Arabic meta on navigation; this page knows the language,
+ * so it sets the localised title and description itself.
+ */
+function applyMeta() {
+  document.title = t('notFound.seoTitle')
+  const description = document.querySelector('meta[name="description"]')
+  if (description) description.setAttribute('content', t('notFound.seoDescription'))
+}
 
-onMounted(() => {
-  ctx = gsap.context(() => {
-    const items = [code.value, title.value, desc.value, btn.value].filter(Boolean)
-    if (items.length) {
-      stagger(items, {
-        y: 30,
-        opacity: 0,
-        duration: MOTION.normal,
-        delay: 0.1,
-        stagger: 0.2,
-        ease: MOTION.ease.strong
-      })
-    }
-  })
-})
-
-onUnmounted(() => {
-  if (ctx) ctx.revert()
-})
+onMounted(applyMeta)
+watch(locale, applyMeta)
 </script>
 
 <style scoped>
 .not-found {
-  min-height: 100vh;
+  padding-top: calc(var(--ms-header-height) + var(--ms-space-8));
+  padding-bottom: var(--ms-section-y);
+  min-height: min(78vh, 820px);
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: var(--space-xl);
+  background: var(--ms-ivory);
 }
 
-.not-found__code {
-  font-family: var(--font-display-en);
-  font-size: 180px;
-  font-weight: 700;
-  line-height: 1;
-  background: var(--gradient-accent);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: var(--space-lg);
-  display: block;
+.not-found__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--ms-gap-columns);
+  align-items: center;
+}
+
+.not-found__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ms-space-4);
 }
 
 .not-found__title {
-  font-family: var(--font-display-ar);
-  font-size: var(--text-display-lg);
-  color: var(--color-text);
-  margin-bottom: var(--space-md);
+  font-family: var(--font-ar-heading);
+  font-weight: var(--weight-semibold);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  color: var(--ms-midnight);
+  text-wrap: balance;
 }
 
-.not-found__desc {
-  font-family: var(--font-body-ar);
-  font-size: var(--text-body-lg);
-  color: var(--color-text-muted);
-  max-width: 400px;
-  margin: 0 auto var(--space-2xl);
+html[dir='ltr'] .not-found__title {
+  font-family: var(--font-en);
+  font-size: var(--fs-h1-en);
+  line-height: var(--lh-h1-en);
+  letter-spacing: var(--ls-heading-en);
 }
 
-.not-found__btn {
-  display: inline-flex;
+.not-found__heading {
+  font-family: var(--font-ar-heading-long);
+  font-weight: var(--weight-medium);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  color: var(--ms-text-muted);
+  max-width: 30ch;
+  text-wrap: balance;
+}
+
+html[dir='ltr'] .not-found__heading {
+  font-family: var(--font-en);
+  line-height: var(--lh-h2-en);
+  letter-spacing: var(--ls-heading-en);
+  max-width: 34ch;
+}
+
+.not-found__text {
+  font-family: var(--font-ar-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ms-text-muted);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+html[dir='ltr'] .not-found__text {
+  font-family: var(--font-en);
+  font-size: var(--fs-body-en);
+  line-height: var(--lh-body-en);
+}
+
+.not-found__actions {
+  margin-top: var(--ms-space-3);
+}
+
+.not-found__links {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  height: 56px;
-  padding-inline: 32px;
-  border-radius: 14px;
-  background: var(--gradient-accent);
-  color: #fff;
-  font-family: var(--font-body-ar);
-  font-size: var(--text-body);
-  font-weight: 500;
-  transition: transform var(--duration-normal) var(--ease-primary),
-              box-shadow var(--duration-normal) var(--ease-primary);
+  gap: var(--ms-space-2) var(--ms-space-5);
+  padding-top: var(--ms-space-5);
+  border-top: 1px solid var(--ms-border);
+  width: 100%;
 }
 
-.not-found__btn:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-btn-accent-hover);
+.not-found__links-label {
+  font-family: var(--font-ar-body);
+  font-size: var(--fs-caption);
+  color: var(--ms-text-faint);
 }
 
-@media (max-width: 768px) {
-  .not-found__code {
-    font-size: 100px;
+html[dir='ltr'] .not-found__links-label {
+  font-family: var(--font-en);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-eyebrow);
+}
+
+/* The one dark surface on the page: the composition, held in a panel. */
+.not-found__plate {
+  height: clamp(280px, 34vw, 420px);
+  overflow: hidden;
+  border-radius: var(--ms-radius-card);
+  background: var(--ms-midnight);
+}
+
+.not-found__plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .not-found__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ms-space-7);
   }
 
-  .not-found__title {
-    font-size: var(--text-h2);
+  .not-found__plate {
+    height: 220px;
   }
 }
 </style>

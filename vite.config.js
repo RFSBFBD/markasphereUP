@@ -12,7 +12,13 @@ export default defineConfig({
   base: '/',
   server: {
     port: 5173,
-    open: true
+    open: true,
+    // In development the API runs separately (see api/README in README-AR.md);
+    // the browser stays on one origin, so cookies and uploads just work.
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:3000', changeOrigin: false },
+      '/media': { target: 'http://127.0.0.1:3000', changeOrigin: false }
+    }
   },
   build: {
     outDir: 'dist',

@@ -1,14 +1,10 @@
 <template>
   <div class="blog-page">
-    <section class="page-hero">
-      <div class="container">
-        <p class="page-hero__tag">{{ t('pageHero.blog.tag') }}</p>
-        <h1 class="page-hero__title">{{ t('pageHero.blog.title') }}</h1>
-        <p class="page-hero__desc">
-          {{ t('pageHero.blog.desc') }}
-        </p>
-      </div>
-    </section>
+    <PageHero
+      :tag="t('pageHero.blog.tag')"
+      :title="t('pageHero.blog.title')"
+      :description="t('pageHero.blog.desc')"
+    />
 
     <section class="blog-archive">
       <div class="container">
@@ -61,6 +57,7 @@
 <script setup>
 import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
+import PageHero from '@/components/base/PageHero.vue'
 import { RouterLink } from 'vue-router'
 import BlogCard from '@/components/blog/BlogCard.vue'
 import { blogService } from '@/services/BlogService'
@@ -142,34 +139,13 @@ onMounted(loadArticles)
 </script>
 
 <style scoped>
-.page-hero {
-  padding: 160px 0 80px;
-  text-align: center;
-}
 
-.page-hero__tag {
-  font-family: var(--font-body-en);
-  font-size: var(--text-small);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--color-accent);
-  margin-bottom: var(--space-md);
-}
 
-.page-hero__title {
-  font-family: var(--font-display-ar);
-  font-size: var(--text-display-xl);
-  color: var(--color-text);
-  margin-bottom: var(--space-md);
-}
 
-.page-hero__desc {
-  font-family: var(--font-body-ar);
-  font-size: var(--text-body-lg);
-  color: var(--color-text-muted);
-  max-width: 560px;
-  margin: 0 auto;
-}
+
+
+
+
 
 .blog-archive { padding: var(--space-3xl) 0 var(--space-4xl); }
 
@@ -253,14 +229,9 @@ onMounted(loadArticles)
 
 .blog-archive__state--error { color: var(--color-accent); }
 
-@media (max-width: 1024px) {
-  .blog-archive__grid { grid-template-columns: repeat(2, 1fr); }
-}
 
-@media (max-width: 768px) {
-  .page-hero { padding: 120px 0 56px; }
-  .page-hero__title { font-size: var(--text-h1); }
-}
+
+
 
 @media (max-width: 640px) {
   .blog-archive__controls { flex-direction: column; align-items: stretch; }

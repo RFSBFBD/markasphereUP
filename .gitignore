@@ -30,3 +30,6 @@ coverage/
 
 # Vercel
 .vercel/
+# API runtime
+api/node_modules/
+api/uploads/

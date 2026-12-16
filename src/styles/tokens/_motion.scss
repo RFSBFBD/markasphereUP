@@ -1,9 +1,33 @@
-:root {
-  --duration-fast: 0.25s;
-  --duration-normal: 0.4s;
-  --duration-slow: 0.7s;
+/* ============================================================
+   MarkaSphere — Motion tokens
+   The guide forbids fast animation: state changes are calm,
+   reveals are slow and ease-out. Nothing loops except the
+   running line, which is deliberately very slow.
+   ============================================================ */
 
-  --ease-primary: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+:root {
+  /* Durations */
+  --ms-dur-hover: 200ms;
+  --ms-dur-state: 320ms;
+  --ms-dur-reveal: 600ms;
+  --ms-dur-marquee: 64s;
+
+  /* Easing */
+  --ms-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ms-ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Reveal geometry */
+  --ms-reveal-shift: 16px;
+  --ms-reveal-stagger: 60ms;
+
+  /* ============================================================
+     Legacy aliases
+     ============================================================ */
+  --duration-fast: var(--ms-dur-hover);
+  --duration-normal: var(--ms-dur-state);
+  --duration-slow: var(--ms-dur-reveal);
+
+  --ease-primary: var(--ms-ease);
+  --ease-bounce: var(--ms-ease);
+  --ease-smooth: var(--ms-ease-out);
 }

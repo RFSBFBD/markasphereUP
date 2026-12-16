@@ -2,15 +2,15 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import HomeView from '@/views/HomeView.vue'
 import { registerDashboardRoutes } from '@/dashboard/router'
-
-const DEFAULT_DESC = 'MarkaSphere - وكالة رقمية متخصصة في تصميم وتطوير التجارب الرقمية المتميزة للعلامات التجارية. نبني المواقع والهويات البصرية والأنيميشن الاحترافي.'
+import { beginRouteLoad, endRouteLoad } from '@/composables/utils/routeLoader'
+import { useAuthStore } from '@/dashboard/stores/authStore'
 
 const routes = [
   {
     path: '/',
     name: 'home',
     component: HomeView,
-    meta: { title: 'MarkaSphere | وكالة رقمية premium', description: DEFAULT_DESC }
+    meta: { title: 'ماركاسفير | وكالة تسويق وإبداع وتصميم وتطوير رقمي', description: 'تطوّر ماركاسفير حضور الشركات عبر الهوية البصرية وبروفايلات الشركات والمحتوى والحملات وتصميم وتطوير المواقع وتطبيقات الموبايل.' }
   },
   {
     path: '/about',
@@ -168,7 +168,9 @@ const routes = [
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/views/NotFoundView.vue'),
-    meta: { title: 'MarkaSphere | الصفحة غير موجودة', description: 'الصفحة التي تبحث عنها غير موجودة. تصفح باقي أقسام موقع MarkaSphere.' }
+    // The page itself sets the localised title and description once it knows
+    // the language; this is the Arabic fallback the router applies first.
+    meta: { title: 'الصفحة غير متاحة | ماركاسفير', description: 'عد إلى الرئيسية لاستعراض الخدمات والأعمال والمقالات.' }
   }
 ]
 
@@ -181,6 +183,60 @@ const router = createRouter({
 })
 
 registerDashboardRoutes(router)
+
+/**
+ * Route loading beat.
+ * Skipped on the very first navigation (nothing is being replaced yet) and
+ * inside the dashboard, where pages are short and navigation is constant.
+ */
+let isFirstNavigation = true
+
+router.beforeEach((to, from) => {
+  if (isFirstNavigation) return
+  if (to.path === from.path) return
+  if (to.path.startsWith('/dashboard') || from.path.startsWith('/dashboard')) return
+  beginRouteLoad()
+})
+
+router.afterEach(() => {
+  isFirstNavigation = false
+  endRouteLoad()
+})
+
+/**
+ * Dashboard guard.
+ *
+ * `/dashboard` used to render for anyone: the page was public and only the
+ * database stopped a stranger, and the database treated every signed-up
+ * account as an admin. This gate runs before the dashboard shell is created,
+ * so nothing is fetched and nothing is shown until the session is confirmed
+ * AND the database says the account is an admin.
+ *
+ * It fails closed: if `is_admin()` cannot be reached, the answer is "not an
+ * admin".
+ */
+router.beforeEach(async (to) => {
+  const needsAuth = to.path.startsWith('/dashboard')
+  const isLogin = to.name === 'login'
+  if (!needsAuth && !isLogin) return
+
+  const auth = useAuthStore()
+  await auth.init()
+
+  if (!auth.isAuthenticated) {
+    if (isLogin) return
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+
+  const isAdmin = await auth.checkAdmin()
+  if (!isAdmin) {
+    await auth.logout()
+    if (isLogin) return
+    return { name: 'login', query: { denied: '1' } }
+  }
+
+  if (isLogin) return { name: 'dashboard-home' }
+})
 
 router.beforeEach(async (to) => {
   if (to.meta?.title) {

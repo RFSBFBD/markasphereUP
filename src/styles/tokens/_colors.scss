@@ -1,80 +1,119 @@
+/* ============================================================
+   MarkaSphere — Executive Color System
+   Source of truth: «MarkaSphere — Color and Typography Guide v1.1»
+   Only the guide's palette is defined here. No extra hues are
+   introduced; derived values are tints/opacities of the palette.
+   ============================================================ */
+
 :root {
-  /* Brand */
-  --color-primary: #111827;
-  --color-primary-light: #1a2433;
-  --color-primary-soft: #2a3441;
+  /* ---------- Core palette ---------- */
+  --ms-midnight: #111827; /* Executive Midnight — hero, executive surfaces */
+  --ms-ivory: #f5f6f7; /* Soft Ivory — main background */
+  --ms-ink: #1c1e22; /* Charcoal Ink — main typography */
+  --ms-accent: #5b6cff; /* Steel Blue Accent — limited emphasis (~5%) */
+  --ms-action: #4c5ce0; /* Action Blue — white-text buttons, light-surface links */
+  --ms-silver: #d6d9df; /* Muted Silver — borders and dividers */
+  --ms-slate: #2a3441; /* Deep Slate — secondary dark surface */
 
-  /* Backgrounds */
-  --color-bg: #f5f6f7;
-  --color-bg-alt: #ffffff;
+  /* ---------- Surfaces (derived from the palette) ---------- */
+  --ms-surface: #ffffff;
+  --ms-surface-glass: rgba(255, 255, 255, 0.75);
+  --ms-dark-card: #1a2433; /* guide: Dark Card */
+  --ms-dark-card-border: rgba(255, 255, 255, 0.06);
+  --ms-hover-ink: rgba(17, 24, 39, 0.04); /* guide: secondary button hover */
+  --ms-accent-tint: rgba(91, 108, 255, 0.12);
 
-  /* Typography */
-  --color-text: #1c1e22;
-  --color-text-muted: #5f6470;
+  /* ---------- Text ---------- */
+  --ms-text: var(--ms-ink);
+  --ms-text-strong: var(--ms-midnight);
+  --ms-text-muted: rgba(28, 30, 34, 0.72);
+  --ms-text-faint: rgba(28, 30, 34, 0.52);
+  --ms-text-on-dark: var(--ms-ivory);
+  --ms-text-on-dark-muted: rgba(245, 246, 247, 0.7);
+  --ms-text-on-dark-faint: rgba(245, 246, 247, 0.45);
 
-  /* Accent - STEEL BLUE (#5B6CFF) */
-  --color-accent: #5B6CFF;
-  --color-accent-light: #5B6CFF;
-  --color-accent-glow: rgba(91, 108, 255, 0.16);
-  --color-accent-hover: rgba(91, 108, 255, 0.08);
+  /* ---------- Borders and rules ---------- */
+  --ms-border: var(--ms-silver);
+  --ms-border-on-dark: rgba(245, 246, 247, 0.14);
 
-  /* Borders */
-  --color-border: #d6d9df;
+  /* ---------- Radii ---------- */
+  --ms-radius-card: 24px;
+  --ms-radius-btn: 14px;
 
-  /* Status */
+  /* ---------- Shadows ---------- */
+  --ms-shadow-soft: 0 4px 20px rgba(17, 24, 39, 0.04);
+  --ms-shadow-depth: 0 12px 40px rgba(17, 24, 39, 0.08);
+
+  /* ---------- Gradients (decoration only, per guide) ---------- */
+  --ms-gradient-hero: linear-gradient(135deg, #111827 0%, #1a2433 45%, #2a3441 100%);
+  --ms-gradient-editorial: linear-gradient(180deg, #ffffff 0%, #f5f6f7 100%);
+
+  /* ============================================================
+     Legacy aliases — existing views keep working, but every value
+     now resolves to the guide palette instead of the old one.
+     ============================================================ */
+  --color-primary: var(--ms-midnight);
+  --color-primary-light: var(--ms-dark-card);
+  --color-primary-soft: var(--ms-slate);
+
+  --color-bg: var(--ms-ivory);
+  --color-bg-alt: var(--ms-surface);
+
+  --color-text: var(--ms-ink);
+  --color-title: var(--ms-midnight);
+  --color-text-muted: var(--ms-text-muted);
+  --color-description: var(--ms-text-muted);
+  --color-metadata: var(--ms-text-faint);
+  --color-signal: var(--ms-midnight);
+
+  --color-accent: var(--ms-accent);
+  --color-accent-light: var(--ms-accent);
+  --color-accent-glow: var(--ms-accent-tint);
+  --color-accent-hover: var(--ms-hover-ink);
+
+  --color-border: var(--ms-silver);
+
+  --gradient-hero: var(--ms-gradient-hero);
+  --gradient-accent: var(--ms-midnight);
+  --gradient-soft: var(--ms-gradient-editorial);
+
+  --card-bg: var(--ms-surface-glass);
+  --card-bg-hover: var(--ms-hover-ink);
+  --card-border: var(--ms-silver);
+  --card-border-hover: var(--ms-midnight);
+  --card-shadow: var(--ms-shadow-soft);
+  --card-shadow-hover: var(--ms-shadow-depth);
+  --card-radius: var(--ms-radius-card);
+
+  --card-dark-bg: var(--ms-dark-card);
+  --card-dark-bg-hover: var(--ms-slate);
+  --card-dark-glow: var(--ms-accent-tint);
+  --card-dark-border: var(--ms-dark-card-border);
+  --card-dark-border-hover: rgba(255, 255, 255, 0.12);
+
+  --shadow-sm: var(--ms-shadow-soft);
+  --shadow-md: var(--ms-shadow-soft);
+  --shadow-lg: var(--ms-shadow-depth);
+  --shadow-xl: var(--ms-shadow-depth);
+  --shadow-btn: var(--ms-shadow-soft);
+  --shadow-btn-hover: var(--ms-shadow-depth);
+  --shadow-btn-accent: var(--ms-shadow-soft);
+  --shadow-btn-accent-hover: var(--ms-shadow-depth);
+
+  --radius-none: 0px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: var(--ms-radius-btn);
+  --radius-full: 50%;
+
+  --glass-bg: var(--ms-surface-glass);
+  --glass-blur: blur(16px);
+  --glass-border: var(--ms-silver);
+
+  --focus-ring: 0 0 0 2px var(--ms-ivory), 0 0 0 4px var(--ms-action);
+
+  /* Status colors: form feedback only, not part of the brand palette */
   --color-success: #16a34a;
   --color-warning: #ca8a04;
   --color-error: #dc2626;
-
-  /* Gradients */
-  --gradient-hero: linear-gradient(135deg, #111827 0%, #1a2433 45%, #2a3441 100%);
-  --gradient-accent: linear-gradient(135deg, #111827 0%, #111827 100%);
-  --gradient-soft: linear-gradient(180deg, #ffffff 0%, #f5f6f7 100%);
-
-  /* Card Hover Intelligence */
-  --card-bg: rgba(255, 255, 255, 0.75);
-  --card-bg-hover: rgba(17, 24, 39, 0.03);
-  --card-border: #d6d9df;
-  --card-border-hover: #111827;
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  --card-shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.1);
-  --card-radius: 0px;
-
-  /* Dark Card States */
-  --card-dark-bg: #1a2433;
-  --card-dark-bg-hover: #2a3441;
-  --card-dark-glow: rgba(91, 108, 255, 0.08);
-  --card-dark-border: rgba(255, 255, 255, 0.08);
-  --card-dark-border-hover: rgba(255, 255, 255, 0.12);
-
-  /* Content Hierarchy */
-  --color-title: #1c1e22;
-  --color-description: #5f6470;
-  --color-metadata: #9ca3af;
-  --color-signal: #111827;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.08);
-  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.1);
-  --shadow-btn: 0 4px 16px rgba(17, 24, 39, 0.15);
-  --shadow-btn-hover: 0 8px 32px rgba(17, 24, 39, 0.25);
-  --shadow-btn-accent: 0 4px 16px rgba(17, 24, 39, 0.2);
-  --shadow-btn-accent-hover: 0 8px 32px rgba(17, 24, 39, 0.35);
-
-  /* Border Radius */
-  --radius-none: 0px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-full: 50%;
-
-  /* Glass Effect */
-  --glass-bg: rgba(245, 246, 247, 0.75);
-  --glass-blur: blur(12px);
-  --glass-border: rgba(255, 255, 255, 0.08);
-
-  /* Focus Ring */
-  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
 }

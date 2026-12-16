@@ -21,6 +21,10 @@ async function bootstrap() {
   app.use(createPinia())
   app.use(i18n)
 
+  // Resolve the first route before mounting: the page then renders in the same
+  // frame as the shell, and the reveal system finds its elements immediately.
+  await router.isReady()
+
   app.mount('#app')
 }
 

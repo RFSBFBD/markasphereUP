@@ -5,6 +5,8 @@ export const useAuthStore = defineStore('auth', {
   state: () => ({
     user: null,
     isAuthenticated: false,
+    /* null = not checked yet, false = signed in but not an admin. */
+    isAdmin: null,
     loading: false,
     initialized: false,
   }),
@@ -21,6 +23,30 @@ export const useAuthStore = defineStore('auth', {
     clearUser() {
       this.user = null
       this.isAuthenticated = false
+      this.isAdmin = null
+    },
+
+    /**
+     * Ask the database whether this account is an admin.
+     *
+     * The answer comes from the `is_admin()` function in the database, never
+     * from a client-side list, so a forged front end cannot promote itself.
+     * If the check cannot run (function missing, network down) the answer is
+     * `false`: the dashboard fails closed rather than open.
+     */
+    async checkAdmin() {
+      if (!this.isAuthenticated) {
+        this.isAdmin = false
+        return false
+      }
+      try {
+        const { data, error } = await supabase.rpc('is_admin')
+        if (error) throw error
+        this.isAdmin = data === true
+      } catch {
+        this.isAdmin = false
+      }
+      return this.isAdmin
     },
     async init() {
       if (this.initialized) return

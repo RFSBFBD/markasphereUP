@@ -1,0 +1,26 @@
+{
+  "name": "markasphere-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node src/cli/migrate.js",
+    "create-admin": "node src/cli/create-admin.js",
+    "seed": "node src/cli/seed.js"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^9.3.1",
+    "@fastify/multipart": "^8.3.0",
+    "@fastify/rate-limit": "^9.1.0",
+    "@fastify/static": "^7.0.4",
+    "argon2": "^0.41.1",
+    "fastify": "^4.28.1",
+    "pg": "^8.12.0",
+    "zod": "^4.4.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

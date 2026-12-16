@@ -1,0 +1,10 @@
+# Never send these into a build context.
+node_modules
+**/node_modules
+dist
+.git
+.env
+.env.*
+!.env.example
+api/uploads
+*.log

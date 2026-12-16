@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "npx vite build",
     "preview": "npx vite preview",
-    "build:prod": "npm ci && npm run build"
+    "build:prod": "npm ci && npm run build",
+    "visuals": "node scripts/generate-visuals.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.1",
@@ -38,7 +39,7 @@
     "gsap": "^3.15.0",
     "pinia": "^3.0.4",
     "vue": "^3.5.0",
-    "vue-i18n": "^9.14.5",
+    "vue-i18n": "^11.4.29",
     "vue-router": "^4.6.4",
     "zod": "^4.4.3"
   },

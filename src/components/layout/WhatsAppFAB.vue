@@ -30,20 +30,24 @@ const link = buildLink('', locale.value)
   width: 56px;
   height: 56px;
   border-radius: var(--radius-full);
-  background: var(--color-accent);
+  background: var(--ms-action);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 20px var(--color-accent);
+  box-shadow: var(--ms-shadow-soft);
   cursor: pointer;
-  will-change: transform;
-  transition: transform var(--duration-normal) var(--ease-primary),
-              box-shadow var(--duration-normal) var(--ease-primary);
+  transition: transform var(--ms-dur-hover) var(--ms-ease),
+              box-shadow var(--ms-dur-hover) var(--ms-ease);
 }
 
-.whatsapp-fab:hover{
-    transform:translateY(-4px) scale(1.08);
-    box-shadow: 0 8px 24px var(--color-accent-glow);
+.whatsapp-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ms-shadow-depth);
+}
+
+.whatsapp-fab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 .whatsapp-fab svg {
   width: 26px;

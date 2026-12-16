@@ -1,4 +1,5 @@
 import gsap from 'gsap'
+import ScrollTrigger from 'gsap/ScrollTrigger'
 import { ref } from 'vue'
 import { MOTION } from '@/composables/animations/motion.config'
 
@@ -20,7 +21,7 @@ export function createSlider() {
   let scrollResumeTimeout = null
   let scrolling = false
   let inView = true
-  let observer = null
+  let visibilityTrigger = null
 
   const isTouch = window.matchMedia("(pointer: coarse)").matches
 
@@ -226,16 +227,23 @@ export function createSlider() {
       trackEl.addEventListener('pointercancel', onPointerCancel)
     }
 
-    if ('IntersectionObserver' in window && sliderEl) {
-      observer = new IntersectionObserver((entries) => {
-        inView = entries.some(entry => entry.isIntersecting)
-        if (inView) {
-          if (!paused()) startAutoAdvance()
-        } else {
-          stopAutoAdvance()
+    // ScrollTrigger, not IntersectionObserver: one motion system for the site.
+    // The ticker only runs while the slider is on screen.
+    if (sliderEl) {
+      visibilityTrigger = ScrollTrigger.create({
+        trigger: sliderEl,
+        start: 'top bottom+=120',
+        end: 'bottom top-=120',
+        onToggle: (self) => {
+          inView = self.isActive
+          if (inView) {
+            if (!paused()) startAutoAdvance()
+          } else {
+            stopAutoAdvance()
+          }
         }
-      }, { rootMargin: '120px 0px' })
-      observer.observe(sliderEl)
+      })
+      inView = visibilityTrigger.isActive
     }
 
     requestAnimationFrame(() => {
@@ -257,9 +265,9 @@ export function createSlider() {
     clearResumeTimeout()
     clearScrollResumeTimeout()
 
-    if (observer) {
-      observer.disconnect()
-      observer = null
+    if (visibilityTrigger) {
+      visibilityTrigger.kill()
+      visibilityTrigger = null
     }
 
     window.removeEventListener('scroll', onWindowScroll)

@@ -12,6 +12,10 @@ const password = ref('')
 const error = ref('')
 const loading = ref(false)
 
+// The router sends `denied=1` when the account signed in but the database
+// says it is not an admin.
+const denied = route.query.denied === '1'
+
 async function submit() {
   error.value = ''
   if (!email.value?.trim() || !password.value?.trim()) {
@@ -51,6 +55,9 @@ async function submit() {
         <button class="ds-btn is-primary" type="submit" style="width: 100%; justify-content: center;" :disabled="loading">
           {{ loading ? 'جاري الدخول...' : 'دخول' }}
         </button>
+        <p v-if="denied && !error" class="ds-login-error">
+          الحساب ده مش مصرّح له بالدخول للوحة التحكم.
+        </p>
         <p v-if="error" class="ds-login-error">{{ error }}</p>
       </form>
     </div>
